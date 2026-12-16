@@ -66,6 +66,7 @@ html:lang(ko) { word-break: keep-all; }
 /* Language Switch */
 .lang-switch { display: flex; gap: 4px; margin-left: 8px; }
 .lang-btn {
+  white-space: nowrap; flex-shrink: 0;
   display: inline-flex; align-items: center; justify-content: center;
   text-decoration: none; background: none; border: 1px solid #ddd; border-radius: 4px;
   padding: 4px 10px; font-size: 12px; font-weight: 600; font-family: inherit;
@@ -530,3 +531,20 @@ html:lang(ko) { word-break: keep-all; }
   cursor: pointer; padding: 0 2px; transition: color 0.2s;
 }
 .lang-suggest-close:hover { color: #fff; }
+
+/* Keep four language choices clear of the logo on compact screens. */
+html:lang(ja) .hero-tag { letter-spacing: 0.08em; }
+.nav-logo { flex-shrink: 0; }
+@media (min-width: 769px) and (max-width: 1024px) {
+  .nav-inner { padding: 0 16px; }
+  .nav .logo-img { height: 36px; }
+  .nav-links { gap: 12px; }
+  .nav-links a { font-size: 12px; white-space: nowrap; }
+  .lang-btn { padding: 4px 6px; }
+}
+@media (max-width: 380px) {
+  .nav-inner { padding: 0 16px; }
+  .nav .logo-img { height: 24px; }
+  .lang-switch { margin-right: 4px; }
+  .lang-btn { padding: 5px; min-width: 26px; }
+}

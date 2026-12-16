@@ -3,10 +3,10 @@
 
 Source of truth:
   - index.html : Korean root page (structure + ko copy)
-  - i18n.js    : per-language dictionaries (en / ko / zh)
+  - i18n.js    : per-language dictionaries (en / ko / zh / ja)
 
 Output:
-  - en/index.html , zh/index.html : fully pre-rendered so search engines index
+  - en/index.html, zh/index.html, ja/index.html : pre-rendered so search engines index
     each language separately. The Korean page stays at the root.
 
 Run after editing index.html or i18n.js:
@@ -25,9 +25,10 @@ BASE_URL = "https://redbrickhouse.gg"
 TARGETS = {
     "en": ("en", "en", "en_US"),
     "zh": ("zh", "zh-Hans", "zh_CN"),
+    "ja": ("ja", "ja", "ja_JP"),
 }
 # language key -> canonical path
-PATHS = {"ko": "/", "en": "/en/", "zh": "/zh/"}
+PATHS = {"ko": "/", "en": "/en/", "zh": "/zh/", "ja": "/ja/"}
 
 SKIP_URL_PREFIXES = ("http://", "https://", "//", "/", "#", "mailto:", "tel:", "data:")
 
@@ -97,6 +98,26 @@ def build_lang(html, tr, lang):
         val = d.get(el["data-i18n-title"])
         if val is not None:
             el["title"] = val
+    for attr in ("aria-label", "alt"):
+        for el in soup.select(f"[data-i18n-{attr}]"):
+            val = d.get(el[f"data-i18n-{attr}"])
+            if val is not None:
+                el[attr] = val
+
+    if lang == "ja":
+        from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
+        for a in soup.select("#portfolio a[href]"):
+            original = a["href"]
+            url = urlsplit(original)
+            params = dict(parse_qsl(url.query))
+            if url.hostname == "store.steampowered.com":
+                params["l"] = "japanese"
+            elif url.hostname in ("voiddiver.net", "badassgard.com", "theashenoz.net", "pilot6174.com"):
+                params["lang"] = "ja"
+            else:
+                continue
+            a["data-original-href"] = original
+            a["href"] = urlunsplit((url.scheme, url.netloc, url.path, urlencode(params), url.fragment))
 
     # Title + meta.
     title = d.get("docTitle", "")

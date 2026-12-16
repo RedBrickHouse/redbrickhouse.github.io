@@ -119,6 +119,45 @@ const translations = {
     modalRequired: "필수 항목을 입력해주세요.",
     footerCopy: "&copy; 2026 RED&nbsp;BRICK&nbsp;HOUSE. All rights reserved."
   },
+  ja: {
+    docTitle: "RED BRICK HOUSE - インディーゲームパブリッシャー",
+    metaDesc: "RED BRICK HOUSEは、世界に向けてインディーゲームを届けるパブリッシャーです。事業化や資金調達から、コミュニティづくり、マーケティング、グローバル展開まで、開発者とともに歩みます。",
+    navAbout: "会社紹介", navServices: "事業内容", navPortfolio: "ゲーム", navContact: "お問い合わせ",
+    heroTag: "世界へ届けるインディーゲームパブリッシャー",
+    heroTitle: "RED&nbsp;BRICK&nbsp;HOUSE",
+    heroSub: "RED&nbsp;BRICK&nbsp;HOUSEは、単なるパブリッシャーではありません。<br>インディーゲーム開発者を支える、頼れるパートナーです。",
+    heroBtn1: "お問い合わせ", heroBtn2: "私たちの物語", heroScroll: "スクロール",
+    aboutLabel: "私たちの物語", aboutTitle: "三つの家から学ぶ、<br>一つの教訓。",
+    aboutP1: "誰もが知っている、三匹の子ぶたの物語。<br>一匹目は、手早く簡単にわらの家を建てました。<br>二匹目は木を選びましたが、まだ十分な強さはありませんでした。<br>三匹目は、時間をかけてレンガを一つひとつ丁寧に積みました。<br>オオカミがやって来たとき、残ったのは一軒だけでした。",
+    aboutP2: "ゲームの世界でも、同じことが日々繰り返されています。<br>長く記憶に残る作品には、ものづくりへのこだわり、粘り強さ、細部への配慮があります。<br>私たちは、その土台を開発者とともにつくります。",
+    aboutP3: "つくる価値のあるゲームは、長く愛される作品に育てたい。<br>RED&nbsp;BRICK&nbsp;HOUSEは、この思いを共有するインディーゲーム開発者と手を取り、レンガの家を築きます。",
+    straw: "わらの家", strawDesc: "一匹目の子ぶたの家。<br>一番早く建ち、一番先に崩れました。",
+    wood: "木の家", woodDesc: "二匹目の子ぶたの家。<br>わらより丈夫でも、オオカミにはかないませんでした。",
+    brick: "レンガの家", brickDesc: "三匹目の子ぶたの家。<br>時間と手間をかけたからこそ、最後まで残りました。<br>私たちが築くのは、この家です。",
+    svcLabel: "ともに歩むためのサポート", svcTitle: "レンガを一つずつ。<br>成功への土台を築く。",
+    svcSub: "私たちのパブリッシングは、三匹の子ぶたの物語と同じ。<br>段階を重ねるほど、土台は強くなります。",
+    phase1Tag: "サービス 01", phase1Title: "事業化支援", phase1Desc: "インディーゲーム開発チームの視点に立ち、ビジョンの策定と、節目ごとの具体的な行動計画づくりを支援します。開発者から事業を担う存在へ。その転機をともに歩みます。",
+    phase2Tag: "サービス 02", phase2Title: "財務相談・資金調達支援", phase2Desc: "健全な資金計画をともに立て、投資会社（VC）とのマッチングや、実際の資金確保につながる現実的な調達方法を提案します。",
+    phase3Tag: "サービス 03", phase3Title: "コミュニティづくり・マーケティング", phase3Desc: "Discordの開設やSteamウィッシュリストの獲得から、オンライン・オフラインのマーケティング、ブランディングまで幅広く支援し、作品を支えるファン層をともに育てます。",
+    phase4Tag: "サービス 04", phase4Title: "グローバル展開のノウハウ", phase4Desc: "Steam、PlayStation、Nintendo Switchなど、世界の多様なプラットフォームでの発売に向けた手順や、地域ごとの運営ノウハウを体系的に提供します。",
+    portLabel: "RED&nbsp;BRICK&nbsp;HOUSEのゲーム", portTitle: "選りすぐりのインディーゲーム", portSub: "規模や華やかさに頼らず、確かな面白さを届けるラインナップです。",
+    portVdName: "VOID DIVER : Escape from the Abyss", portSite: "公式サイト",
+    navNews: "ニュース", newsLabel: "ニュース", newsTitle: "メディアで紹介されたRED&nbsp;BRICK&nbsp;HOUSE", newsSub: "RED&nbsp;BRICK&nbsp;HOUSEの新しい情報をお届けします。",
+    newsA2Press: "ETODAY", newsA2Title: "RED&nbsp;BRICK&nbsp;HOUSE、Kakao Venturesなどから資金調達",
+    newsA3Press: "ETNEWS", newsA3Title: "NEOWIZのインディーゲーム事業を成功に導いたメンバーが新たな挑戦へ。RED&nbsp;BRICK&nbsp;HOUSEが資金調達",
+    newsA4Press: "INVEN", newsA4Title: "［インタビュー］韓国初のインディーゲーム専門パブリッシャー、RED&nbsp;BRICK&nbsp;HOUSE",
+    newsA6Press: "DAILYGAME", newsA6Title: "［BIC 2026］RED&nbsp;BRICK&nbsp;HOUSE「先が見えないときこそ、ともに歩む本当のパートナーに」",
+    newsA7Press: "4Gamer", newsA7Title: "［インタビュー］「面白いインディーゲームをつくっているなら、私たちが必ず見つけます」…",
+    newsLangKo: "韓国語の原文記事", newsLangJa: "日本語の原文記事",
+    contactLabel: "お問い合わせ", contactTitle: "あなたの物語を聞かせてください",
+    contactDesc: "試作品をつくった個人開発者の方も、長年ともに制作してきたスタジオの方も、いつでもご相談ください。",
+    contactBtn: "お問い合わせ", contactNote: "お問い合わせ・ご提案の内容とメールアドレスをお送りください。順次ご連絡いたします。",
+    modalTitle: "お問い合わせ", modalName: "お名前", modalContact: "メールアドレス", modalCompany: "会社・チーム名（任意）", modalSource: "当社を知ったきっかけ",
+    modalSourceOpt0: "選択してください", modalSourceOpt1: "知人の紹介", modalSourceOpt2: "検索", modalSourceOpt3: "SNS・コミュニティ", modalSourceOpt4: "イベント・カンファレンス", modalSourceOpt5: "その他",
+    modalMsg: "ご提案内容", modalSend: "送信", modalSending: "送信中…", modalSuccess: "お問い合わせを受け付けました。順次ご返信いたします。",
+    modalFail: "送信できませんでした。contact@redbrickhouse.ggまで直接メールをお送りください。", modalRequired: "必須項目を入力してください。",
+    footerCopy: "&copy; 2026 RED&nbsp;BRICK&nbsp;HOUSE. All rights reserved."
+  },
   zh: {
     docTitle: "RED BRICK HOUSE - 全球独立游戏发行商",
     metaDesc: "RED BRICK HOUSE 是一家全球独立游戏发行商。从商业化战略、融资对接到社区与营销、全球发行，我们陪伴独立开发者走完每一段旅程。",
@@ -181,11 +220,23 @@ const translations = {
   }
 };
 
+const interfaceCopy = {
+  ko: {modalDownload: '제안서 혹은 빌드 다운로드 링크', modalInvalidUrl: 'http:// 또는 https://로 시작하는 올바른 URL을 입력해주세요.', homeLabel: 'RED BRICK HOUSE - 홈', menuLabel: '메뉴', closeLabel: '닫기', prevNews: '이전 뉴스', nextNews: '다음 뉴스'},
+  en: {modalDownload: 'Proposal or build download link', modalInvalidUrl: 'Enter a valid URL starting with http:// or https://.', homeLabel: 'RED BRICK HOUSE - Home', menuLabel: 'Menu', closeLabel: 'Close', prevNews: 'Previous news', nextNews: 'Next news'},
+  zh: {modalDownload: '提案或游戏版本下载链接', modalInvalidUrl: '请输入以 http:// 或 https:// 开头的有效网址。', homeLabel: 'RED BRICK HOUSE - 首页', menuLabel: '菜单', closeLabel: '关闭', prevNews: '上一条新闻', nextNews: '下一条新闻'},
+  ja: {modalDownload: '企画書またはゲームビルドのダウンロードリンク', modalInvalidUrl: 'http:// または https:// で始まる有効なURLを入力してください。', homeLabel: 'RED BRICK HOUSE - ホーム', menuLabel: 'メニュー', closeLabel: '閉じる', prevNews: '前のニュース', nextNews: '次のニュース'}
+};
+Object.keys(interfaceCopy).forEach(lang => Object.assign(translations[lang], interfaceCopy[lang]));
+
 function setLang(lang) {
   const t = translations[lang];
   if (!t) return;
-  document.documentElement.lang = lang === 'ko' ? 'ko' : lang === 'zh' ? 'zh-Hans' : 'en';
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
   if (t.docTitle) document.title = t.docTitle;
+  document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]').forEach(el => el.content = t.metaDesc);
+  document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach(el => el.content = t.docTitle);
+  const locale = document.querySelector('meta[property="og:locale"]');
+  if (locale) locale.content = {ko: 'ko_KR', en: 'en_US', zh: 'zh_CN', ja: 'ja_JP'}[lang];
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     if (t[key] !== undefined) {
@@ -207,11 +258,23 @@ function setLang(lang) {
   document.querySelectorAll('.lang-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.lang === lang);
   });
+  ['aria-label', 'alt'].forEach(attr => document.querySelectorAll('[data-i18n-' + attr + ']').forEach(el => {
+    const value = t[el.getAttribute('data-i18n-' + attr)];
+    if (value !== undefined) el.setAttribute(attr, value);
+  }));
+  // Keep the destination language when opening a game from the Japanese site.
+  document.querySelectorAll('#portfolio a[href]').forEach(a => {
+    if (!a.dataset.originalHref) a.dataset.originalHref = a.getAttribute('href');
+    const url = new URL(a.dataset.originalHref, location.href);
+    if (lang === 'ja' && url.hostname === 'store.steampowered.com') url.searchParams.set('l', 'japanese');
+    else if (lang === 'ja' && ['voiddiver.net', 'badassgard.com', 'theashenoz.net', 'pilot6174.com'].includes(url.hostname)) url.searchParams.set('lang', 'ja');
+    a.setAttribute('href', lang === 'ja' ? url.href : a.dataset.originalHref);
+  });
 }
 
 // Page language is the source of truth (each URL is pre-rendered in one language).
 function pageLang() {
-  const map = { ko: 'ko', en: 'en', 'zh-Hans': 'zh', 'zh-CN': 'zh', zh: 'zh' };
+  const map = { ko: 'ko', en: 'en', ja: 'ja', 'zh-Hans': 'zh', 'zh-CN': 'zh', zh: 'zh' };
   return map[document.documentElement.lang] || 'ko';
 }
 

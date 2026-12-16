@@ -28,7 +28,7 @@
 <meta name="twitter:image" content="https://redbrickhouse.gg/img/og-image.png?v=20260906">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=20261118-lineup">
+<link rel="stylesheet" href="style.css?v=20261216-2">
 <script>
 (function () {
   var m = '/img/hero-bic2026.mp4?v=20260902-5', w = '/img/hero-bic2026.webm?v=20260902-5';
@@ -54,6 +54,7 @@
 <link rel="alternate" hreflang="ko" href="https://redbrickhouse.gg/">
 <link rel="alternate" hreflang="en" href="https://redbrickhouse.gg/en/">
 <link rel="alternate" hreflang="zh-Hans" href="https://redbrickhouse.gg/zh/">
+<link rel="alternate" hreflang="ja" href="https://redbrickhouse.gg/ja/">
 <link rel="alternate" hreflang="x-default" href="https://redbrickhouse.gg/">
 <script type="application/ld+json">
 {
@@ -88,7 +89,7 @@
 <!-- Navigation -->
 <nav class="nav" id="nav">
   <div class="nav-inner">
-    <a href="#hero" class="nav-logo" aria-label="RED BRICK HOUSE - Home">
+    <a href="#hero" class="nav-logo" data-i18n-aria-label="homeLabel" aria-label="RED BRICK HOUSE - 홈">
       <img src="img/ci-logo.svg" alt="RED BRICK HOUSE" class="logo-img">
     </a>
     <div class="nav-links" id="navLinks">
@@ -102,8 +103,9 @@
       <a class="lang-btn active" data-lang="ko" href="/" hreflang="ko">KR</a>
       <a class="lang-btn" data-lang="en" href="/en/" hreflang="en">EN</a>
       <a class="lang-btn" data-lang="zh" href="/zh/" hreflang="zh-Hans">CN</a>
+      <a class="lang-btn" data-lang="ja" href="/ja/" hreflang="ja" lang="ja">日本語</a>
     </div>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <button class="nav-toggle" id="navToggle" data-i18n-aria-label="menuLabel" aria-label="메뉴" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -145,7 +147,7 @@
         <div class="story-cards">
           <div class="story-card straw">
             <div class="card-img-wrap">
-              <img src="img/pig-straw.svg" alt="Straw House" class="card-img">
+              <img src="img/pig-straw.svg" data-i18n-alt="straw" alt="짚으로 만든 집" class="card-img">
             </div>
             <div class="card-body">
               <h3 data-i18n="straw">짚으로 만든 집</h3>
@@ -154,7 +156,7 @@
           </div>
           <div class="story-card wood">
             <div class="card-img-wrap">
-              <img src="img/pig-wood.svg" alt="Wood House" class="card-img">
+              <img src="img/pig-wood.svg" data-i18n-alt="wood" alt="나무로 만든 집" class="card-img">
             </div>
             <div class="card-body">
               <h3 data-i18n="wood">나무로 만든 집</h3>
@@ -163,7 +165,7 @@
           </div>
           <div class="story-card brick">
             <div class="card-img-wrap">
-              <img src="img/pig-brick.svg" alt="Brick House" class="card-img">
+              <img src="img/pig-brick.svg" data-i18n-alt="brick" alt="벽돌로 만든 집" class="card-img">
             </div>
             <div class="card-body">
               <h3 data-i18n="brick">벽돌로 만든 집</h3>
@@ -370,7 +372,7 @@
     <h2 class="section-title" data-i18n="newsTitle">언론이 전한 레드브릭하우스</h2>
     <p class="section-sub" data-i18n="newsSub">레드브릭하우스의 새로운 소식을 만나보세요.</p>
     <div class="news-carousel">
-      <button class="news-nav news-prev" type="button" aria-label="Previous news">
+      <button class="news-nav news-prev" type="button" data-i18n-aria-label="prevNews" aria-label="이전 뉴스">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
       </button>
       <div class="news-grid">
@@ -422,7 +424,7 @@
       </a>
       </div>
       </div>
-      <button class="news-nav news-next" type="button" aria-label="Next news">
+      <button class="news-nav news-next" type="button" data-i18n-aria-label="nextNews" aria-label="다음 뉴스">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </button>
     </div>
@@ -450,23 +452,8 @@
 <footer class="footer">
   <div class="container">
     <div class="footer-inner">
-      <div class="partners">
-        <div class="partner partner-pub">
-          <span class="p-tile p-tile-plain"><img src="img/ci-logo.svg" alt="RED BRICK HOUSE" class="logo-img logo-img-footer"></span>
-        </div>
-        <span class="p-sep" aria-hidden="true"></span>
-        <div class="partner">
-          <span class="p-tile"><img src="img/dev-loadcomplete.png" alt="LoadComplete" width="260" height="114" loading="lazy"></span>
-        </div>
-        <div class="partner">
-          <span class="p-tile"><img src="img/dev-thecove.png" alt="THECOVE" width="517" height="421" loading="lazy"></span>
-        </div>
-        <div class="partner">
-          <span class="p-tile"><img src="img/dev-ashbone.png" alt="Ashbone Games" width="800" height="243" loading="lazy"></span>
-        </div>
-        <div class="partner">
-          <span class="p-tile"><img src="img/dev-kotge.png" alt="Kotge Astroworks" width="293" height="160" loading="lazy"></span>
-        </div>
+      <div class="footer-brand">
+        <img src="img/ci-logo.svg" alt="RED BRICK HOUSE" class="logo-img logo-img-footer">
       </div>
       <div class="footer-links">
         <a href="#about" data-i18n="navAbout">COMPANY</a>
@@ -483,7 +470,7 @@
 <!-- Contact Modal -->
 <div class="modal-overlay" id="contactModal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
-    <button type="button" class="modal-close" id="contactClose" aria-label="Close">&times;</button>
+    <button type="button" class="modal-close" id="contactClose" data-i18n-aria-label="closeLabel" aria-label="닫기">&times;</button>
     <h3 id="contactModalTitle" data-i18n="modalTitle">문의하기</h3>
     <form id="inquiryForm" novalidate>
       <div class="modal-row">
@@ -514,17 +501,21 @@
         </div>
       </div>
       <div class="modal-group">
+        <label for="inqDownload" data-i18n="modalDownload">제안서 혹은 빌드 다운로드 링크</label>
+        <input type="url" id="inqDownload" name="제안서 혹은 빌드 다운로드 링크 (Proposal or build download link)" placeholder="http://" inputmode="url" aria-describedby="inquiryStatus">
+      </div>
+      <div class="modal-group">
         <label for="inqMsg" data-i18n="modalMsg">제안사항</label>
         <textarea id="inqMsg" name="제안사항 (Proposal)" rows="5" required></textarea>
       </div>
       <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button type="submit" class="btn btn-primary" id="inquirySend" data-i18n="modalSend">보내기</button>
-      <p class="modal-status" id="inquiryStatus" hidden></p>
+      <p class="modal-status" id="inquiryStatus" role="status" aria-live="polite" hidden></p>
     </form>
   </div>
 </div>
 
-<script src="i18n.js?v=20261008"></script>
-<script src="script.js?v=20260902-6"></script>
+<script src="i18n.js?v=20261216"></script>
+<script src="script.js?v=20261216"></script>
 </body>
 </html>

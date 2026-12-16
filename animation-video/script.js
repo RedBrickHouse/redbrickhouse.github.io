@@ -10,6 +10,7 @@ const navLinks = document.getElementById('navLinks');
 navToggle.addEventListener('click', () => {
   const isOpen = navLinks.classList.toggle('open');
   navToggle.classList.toggle('active');
+  navToggle.setAttribute('aria-expanded', String(isOpen));
   document.body.style.overflow = isOpen ? 'hidden' : '';
 });
 
@@ -18,6 +19,7 @@ navLinks.querySelectorAll('a').forEach(link => {
   link.addEventListener('click', () => {
     navLinks.classList.remove('open');
     navToggle.classList.remove('active');
+    navToggle.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
   });
 });
@@ -67,6 +69,7 @@ function openContactModal() {
 function closeContactModal() {
   contactModal.hidden = true;
   document.body.style.overflow = '';
+  document.getElementById('contactOpen').focus();
 }
 
 document.getElementById('contactOpen').addEventListener('click', openContactModal);
@@ -76,18 +79,42 @@ contactModal.addEventListener('click', (e) => {
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !contactModal.hidden) closeContactModal();
+  if (e.key === 'Tab' && !contactModal.hidden) {
+    const controls = Array.from(contactModal.querySelectorAll('button:not(:disabled), input:not([tabindex="-1"]), select, textarea'));
+    const first = controls[0], last = controls[controls.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
 });
 
+const downloadInput = document.getElementById('inqDownload');
+if (downloadInput) downloadInput.addEventListener('input', () => downloadInput.removeAttribute('aria-invalid'));
 inquiryForm.addEventListener('submit', (e) => {
   e.preventDefault();
   const name = document.getElementById('inqName').value.trim();
   const contact = document.getElementById('inqContact').value.trim();
   const message = document.getElementById('inqMsg').value.trim();
+  const download = downloadInput ? downloadInput.value.trim() : '';
   if (!name || !contact || !message) {
     inquiryStatus.textContent = tr('modalRequired');
     inquiryStatus.className = 'modal-status err';
     inquiryStatus.hidden = false;
     return;
+  }
+  if (download) {
+    let valid = false;
+    try {
+      const url = new URL(download);
+      valid = /^https?:\/\//i.test(download) && ['http:', 'https:'].includes(url.protocol) && !!url.hostname && !/\s/.test(download);
+    } catch (error) { /* Invalid URLs stay in the form for correction. */ }
+    if (!valid) {
+      inquiryStatus.textContent = tr('modalInvalidUrl');
+      inquiryStatus.className = 'modal-status err';
+      inquiryStatus.hidden = false;
+      downloadInput.setAttribute('aria-invalid', 'true');
+      downloadInput.focus();
+      return;
+    }
   }
   const fd = new FormData();
   fd.append('이름 (Name)', name);
@@ -96,6 +123,7 @@ inquiryForm.addEventListener('submit', (e) => {
   const inqSource = document.getElementById('inqSource');
   fd.append('알게 된 경로 (Source)', inqSource.value ? inqSource.options[inqSource.selectedIndex].text : '');
   fd.append('제안사항 (Proposal)', message);
+  if (download) fd.append('제안서 혹은 빌드 다운로드 링크 (Proposal or build download link)', download);
   fd.append('_honey', inquiryForm.querySelector('.hp-field').value);
   fd.append('_subject', '[RED BRICK HOUSE] Website Inquiry');
   fd.append('_template', 'table');

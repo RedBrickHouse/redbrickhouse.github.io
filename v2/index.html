@@ -27,7 +27,7 @@
 <meta name="twitter:image" content="https://redbrickhouse.gg/img/og-image.png?v=20260906">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../style.css?v=20261001">
+<link rel="stylesheet" href="../style.css?v=20261216-2">
 <script>
 (function () {
   var m = '/img/hero-bic2026.mp4?v=20260902-5', w = '/img/hero-bic2026.webm?v=20260902-5';
@@ -131,7 +131,7 @@
 <!-- Navigation -->
 <nav class="nav" id="nav">
   <div class="nav-inner">
-    <a href="#hero" class="nav-logo" aria-label="RED BRICK HOUSE - Home">
+    <a href="#hero" class="nav-logo" data-i18n-aria-label="homeLabel" aria-label="RED BRICK HOUSE - 홈">
       <img src="../img/ci-logo.svg" alt="RED BRICK HOUSE" class="logo-img">
     </a>
     <div class="nav-links" id="navLinks">
@@ -146,8 +146,9 @@
       <a class="lang-btn active" data-lang="ko" href="/" hreflang="ko">KR</a>
       <a class="lang-btn" data-lang="en" href="/en/" hreflang="en">EN</a>
       <a class="lang-btn" data-lang="zh" href="/zh/" hreflang="zh-Hans">CN</a>
+      <a class="lang-btn" data-lang="ja" href="/ja/" hreflang="ja" lang="ja">日本語</a>
     </div>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <button class="nav-toggle" id="navToggle" data-i18n-aria-label="menuLabel" aria-label="메뉴" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -189,7 +190,7 @@
         <div class="story-cards">
           <div class="story-card straw">
             <div class="card-img-wrap">
-              <img src="../img/pig-straw.svg" alt="Straw House" class="card-img">
+              <img src="../img/pig-straw.svg" data-i18n-alt="straw" alt="짚으로 만든 집" class="card-img">
             </div>
             <div class="card-body">
               <h3 data-i18n="straw">짚으로 만든 집</h3>
@@ -198,7 +199,7 @@
           </div>
           <div class="story-card wood">
             <div class="card-img-wrap">
-              <img src="../img/pig-wood.svg" alt="Wood House" class="card-img">
+              <img src="../img/pig-wood.svg" data-i18n-alt="wood" alt="나무로 만든 집" class="card-img">
             </div>
             <div class="card-body">
               <h3 data-i18n="wood">나무로 만든 집</h3>
@@ -207,7 +208,7 @@
           </div>
           <div class="story-card brick">
             <div class="card-img-wrap">
-              <img src="../img/pig-brick.svg" alt="Brick House" class="card-img">
+              <img src="../img/pig-brick.svg" data-i18n-alt="brick" alt="벽돌로 만든 집" class="card-img">
             </div>
             <div class="card-body">
               <h3 data-i18n="brick">벽돌로 만든 집</h3>
@@ -376,7 +377,7 @@
     <div class="iv-grid">
       <div class="iv-player">
         <div class="iv-frame" id="ivFrame">
-          <button type="button" class="iv-poster" id="ivPlay" aria-label="영상 재생">
+          <button type="button" class="iv-poster" id="ivPlay" data-i18n-aria-label="ivPlayLabel" aria-label="영상 재생">
             <img src="img/interview-kimsiljang.jpg" alt="" width="1280" height="720" loading="lazy">
             <span class="iv-playbtn" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
           </button>
@@ -421,7 +422,7 @@
     <h2 class="section-title" data-i18n="newsTitle">언론이 전한 레드브릭하우스</h2>
     <p class="section-sub" data-i18n="newsSub">레드브릭하우스의 새로운 소식을 만나보세요.</p>
     <div class="news-carousel">
-      <button class="news-nav news-prev" type="button" aria-label="Previous news">
+      <button class="news-nav news-prev" type="button" data-i18n-aria-label="prevNews" aria-label="이전 뉴스">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
       </button>
       <div class="news-grid">
@@ -473,7 +474,7 @@
       </a>
       </div>
       </div>
-      <button class="news-nav news-next" type="button" aria-label="Next news">
+      <button class="news-nav news-next" type="button" data-i18n-aria-label="nextNews" aria-label="다음 뉴스">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </button>
     </div>
@@ -501,23 +502,8 @@
 <footer class="footer">
   <div class="container">
     <div class="footer-inner">
-      <div class="partners">
-        <div class="partner partner-pub">
-          <span class="p-tile p-tile-plain"><img src="../img/ci-logo.svg" alt="RED BRICK HOUSE" class="logo-img logo-img-footer"></span>
-        </div>
-        <span class="p-sep" aria-hidden="true"></span>
-        <div class="partner">
-          <span class="p-tile"><img src="../img/dev-loadcomplete.png" alt="LoadComplete" width="260" height="114" loading="lazy"></span>
-        </div>
-        <div class="partner">
-          <span class="p-tile"><img src="../img/dev-thecove.png" alt="THECOVE" width="517" height="421" loading="lazy"></span>
-        </div>
-        <div class="partner">
-          <span class="p-tile"><img src="../img/dev-ashbone.png" alt="Ashbone Games" width="800" height="243" loading="lazy"></span>
-        </div>
-        <div class="partner">
-          <span class="p-tile"><img src="../img/dev-kotge.png" alt="Kotge Astroworks" width="293" height="160" loading="lazy"></span>
-        </div>
+      <div class="footer-brand">
+        <img src="../img/ci-logo.svg" alt="RED BRICK HOUSE" class="logo-img logo-img-footer">
       </div>
       <div class="footer-links">
         <a href="#about" data-i18n="navAbout">COMPANY</a>
@@ -535,7 +521,7 @@
 <!-- Contact Modal -->
 <div class="modal-overlay" id="contactModal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
-    <button type="button" class="modal-close" id="contactClose" aria-label="Close">&times;</button>
+    <button type="button" class="modal-close" id="contactClose" data-i18n-aria-label="closeLabel" aria-label="닫기">&times;</button>
     <h3 id="contactModalTitle" data-i18n="modalTitle">문의하기</h3>
     <form id="inquiryForm" novalidate>
       <div class="modal-row">
@@ -566,25 +552,32 @@
         </div>
       </div>
       <div class="modal-group">
+        <label for="inqDownload" data-i18n="modalDownload">제안서 혹은 빌드 다운로드 링크</label>
+        <input type="url" id="inqDownload" name="제안서 혹은 빌드 다운로드 링크 (Proposal or build download link)" placeholder="http://" inputmode="url" aria-describedby="inquiryStatus">
+      </div>
+      <div class="modal-group">
         <label for="inqMsg" data-i18n="modalMsg">제안사항</label>
         <textarea id="inqMsg" name="제안사항 (Proposal)" rows="5" required></textarea>
       </div>
       <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button type="submit" class="btn btn-primary" id="inquirySend" data-i18n="modalSend">보내기</button>
-      <p class="modal-status" id="inquiryStatus" hidden></p>
+      <p class="modal-status" id="inquiryStatus" role="status" aria-live="polite" hidden></p>
     </form>
   </div>
 </div>
 
-<script src="../i18n.js?v=20261001-3"></script>
+<script src="../i18n.js?v=20261216"></script>
 <script>
 // v2 draft: interview section translations + in-page language toggle + player
 (function () {
   var x = { ko: {navInterview: "INTERVIEW", ivLabel: "INTERVIEW", ivTitle: "대표가 직접 말하는 레드브릭하우스", ivSub: "중년게이머 김실장 초대석에 공동대표 3인이 출연해 회사가 하는 일, 계약 기준, 인디 개발자에게 전하는 조언을 이야기했습니다.", ivChannel: "중년게이머 김실장", ivWatch: "YouTube에서 보기", ivQuote: "“이 프로젝트로 얼마를 벌겠다는 목표보다,<br>이 팀과 다음 작품도 하고 싶다는 마음으로 합니다”", ivQuoteBy: "레드브릭하우스가 개발사를 바라보는 기준", ivQuoteLink: "이 대목부터 보기", ivLength: "1시간 15분", ivChaptersTitle: "챕터로 바로 보기", ivCh1: "레드브릭하우스는 뭐하는 회사?", ivCh2: "“한 번 성공하는 팀은 있는데, 두 번 성공하는 팀이 없다”", ivCh3: "100만 장 팔린 셰이프 오브 드림즈, 계약이 어려웠던 이유", ivCh4: "한국 인디 시장의 특징", ivCh5: "자취방 임장부터 군대 면회까지, 개발자 타이쿤", ivCh6: "어떤 게임, 어떤 팀과 계약하나", ivCh7: "게임은 좋은데 팀이 깨지는 이유", ivCh8: "레드브릭하우스 계약작 5종 소개", ivCh9: "인디 개발자들이 놓치는 것들", ivCh10: "중국은 ‘글로벌 알고리즘 발사대’", ivCh11: "창업 실무 조언, 지분 25%씩 나누면 생기는 일", ivCh12: "레드브릭하우스가 찾는 팀 “미친 사람들”", ivCh13: "인디 개발자들에게 전하는 말"}, en: {navInterview: "INTERVIEW", ivLabel: "INTERVIEW", ivTitle: "RED&nbsp;BRICK&nbsp;HOUSE, in Our Founders’ Own Words", ivSub: "Our three co-founders joined the Kim Siljang channel to talk about what we do, how we choose the teams we sign, and what they would tell indie developers.", ivChannel: "Kim Siljang (Middle-Aged Gamer)", ivWatch: "Watch on YouTube", ivQuote: "“Rather than how much this project will earn,<br>we ask whether we want to make the next game with this team.”", ivQuoteBy: "How RED&nbsp;BRICK&nbsp;HOUSE looks at a developer", ivQuoteLink: "Watch from here", ivLength: "1 hr 15 min", ivChaptersTitle: "Jump to a chapter", ivCh1: "What does RED&nbsp;BRICK&nbsp;HOUSE do?", ivCh2: "“Teams succeed once, but not twice”", ivCh3: "Shape of Dreams sold a million copies. Why the deal was hard", ivCh4: "What makes the Korean indie market different", ivCh5: "From apartment hunting to army visits, developer tycoon", ivCh6: "Which games and teams we sign", ivCh7: "Why good games lose their teams", ivCh8: "The five titles we have signed", ivCh9: "What indie developers overlook", ivCh10: "China as a global algorithm launchpad", ivCh11: "Startup advice. What happens when four founders split 25% each", ivCh12: "The teams we look for, “the crazy ones”", ivCh13: "A message to indie developers"}, zh: {navInterview: "INTERVIEW", ivLabel: "INTERVIEW", ivTitle: "创始人亲述 RED&nbsp;BRICK&nbsp;HOUSE", ivSub: "三位联合创始人做客“中年玩家金室长”频道，畅谈公司的工作、签约标准，以及给独立开发者的建议。", ivChannel: "中年玩家金室长", ivWatch: "在 YouTube 观看", ivQuote: "“比起这个项目能赚多少，<br>我们更看重是否想和这支团队一起做下一款作品。”", ivQuoteBy: "RED&nbsp;BRICK&nbsp;HOUSE 看待开发团队的标准", ivQuoteLink: "从这里开始看", ivLength: "1小时15分", ivChaptersTitle: "按章节观看", ivCh1: "RED&nbsp;BRICK&nbsp;HOUSE 是做什么的？", ivCh2: "“成功一次的团队有，成功两次的没有”", ivCh3: "卖出百万份的《Shape of Dreams》，签约为何艰难", ivCh4: "韩国独立游戏市场的特点", ivCh5: "从找房到探望服役开发者，“开发者大亨”", ivCh6: "签约什么样的游戏和团队", ivCh7: "游戏很好，团队为何散伙", ivCh8: "RED&nbsp;BRICK&nbsp;HOUSE 签约的 5 款作品", ivCh9: "独立开发者容易忽略的事", ivCh10: "中国是“全球算法发射台”", ivCh11: "创业实务建议，四人各占 25% 股份会发生什么", ivCh12: "我们寻找的团队，“疯狂的人”", ivCh13: "给独立开发者的话"} };
-  Object.keys(x).forEach(function (l) { if (translations[l]) Object.assign(translations[l], x[l]); });
+  x.ja = {"navInterview": "インタビュー", "ivLabel": "インタビュー", "ivTitle": "共同代表が語るRED&nbsp;BRICK&nbsp;HOUSE", "ivSub": "共同代表の3人が「中年ゲーマー キム室長」に出演し、会社の取り組みや契約の基準、インディーゲーム開発者へのアドバイスを語りました。", "ivChannel": "中年ゲーマー キム室長", "ivWatch": "YouTubeで見る", "ivQuote": "「この作品でいくら稼ぐかよりも、<br>このチームと次の作品もつくりたいと思えるかを大切にしています」", "ivQuoteBy": "RED&nbsp;BRICK&nbsp;HOUSEが開発チームを見る基準", "ivQuoteLink": "この場面から見る", "ivLength": "1時間15分", "ivChaptersTitle": "チャプターから見る", "ivCh1": "RED&nbsp;BRICK&nbsp;HOUSEはどんな会社？", "ivCh2": "「一度成功するチームはいても、二度成功するチームはいない」", "ivCh3": "100万本を売り上げた「Shape of Dreams」。契約が難しかった理由", "ivCh4": "韓国のインディーゲーム市場の特徴", "ivCh5": "部屋探しから兵役中の面会まで。開発者を支える日々", "ivCh6": "どんなゲーム、どんなチームと契約するのか", "ivCh7": "ゲームは良いのにチームが解散する理由", "ivCh8": "契約した5作品を紹介", "ivCh9": "インディーゲーム開発者が見落としがちなこと", "ivCh10": "中国は「世界へ広がるアルゴリズムの発射台」", "ivCh11": "起業の実務。株式を25%ずつ分けると何が起きるか", "ivCh12": "求めるのは「夢中になれる人たち」", "ivCh13": "インディーゲーム開発者へのメッセージ", "ivPlayer": "RED BRICK HOUSEのインタビュー動画"};
+  const playerCopy = {ko: ['영상 재생', 'RED BRICK HOUSE 인터뷰'], en: ['Play video', 'RED BRICK HOUSE interview'], zh: ['播放视频', 'RED BRICK HOUSE 访谈'], ja: ['動画を再生', 'RED BRICK HOUSEのインタビュー動画']};
+  Object.keys(x).forEach(function (l) { x[l].ivPlayLabel = playerCopy[l][0]; x[l].ivPlayer = playerCopy[l][1]; if (translations[l]) Object.assign(translations[l], x[l]); });
   document.querySelectorAll('.lang-btn').forEach(function (b) {
-    b.addEventListener('click', function (e) { e.preventDefault(); setLang(b.dataset.lang); });
+    b.addEventListener('click', function (e) { e.preventDefault(); const url = new URL(location.href); url.searchParams.set('lang', b.dataset.lang); history.replaceState(null, '', url); setLang(b.dataset.lang); });
   });
+  document.addEventListener('DOMContentLoaded', function () { const lang = new URLSearchParams(location.search).get('lang'); if (translations[lang]) setLang(lang); });
   var VID = 'o4cKzkATf70';
   var frame = document.getElementById('ivFrame'), play = document.getElementById('ivPlay'), list = document.getElementById('ivChapters');
   if (!frame || !play) return;
@@ -593,7 +586,7 @@
     var f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/' + VID + '?start=' + (t || 0) + '&autoplay=1&rel=0&playsinline=1';
     f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    f.allowFullscreen = true; f.title = 'RED BRICK HOUSE interview';
+    f.allowFullscreen = true; f.title = translations[pageLang()].ivPlayer; f.setAttribute('data-i18n-title', 'ivPlayer');
     frame.appendChild(f); play.style.display = 'none';
   }
   play.addEventListener('click', function () { load(0); });
@@ -611,6 +604,6 @@
   });
 })();
 </script>
-<script src="../script.js?v=20260902-6"></script>
+<script src="../script.js?v=20261216"></script>
 </body>
 </html>

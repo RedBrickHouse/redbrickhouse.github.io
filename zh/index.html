@@ -29,7 +29,7 @@
 <meta content="https://redbrickhouse.gg/img/og-image.png?v=20260906" name="twitter:image"/>
 <link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect"/>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
-<link href="/style.css?v=20261118-lineup" rel="stylesheet"/>
+<link href="/style.css?v=20261216-2" rel="stylesheet"/>
 <script>
 (function () {
   var m = '/img/hero-bic2026.mp4?v=20260902-5', w = '/img/hero-bic2026.webm?v=20260902-5';
@@ -55,6 +55,7 @@
 <link href="https://redbrickhouse.gg/" hreflang="ko" rel="alternate"/>
 <link href="https://redbrickhouse.gg/en/" hreflang="en" rel="alternate"/>
 <link href="https://redbrickhouse.gg/zh/" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://redbrickhouse.gg/ja/" hreflang="ja" rel="alternate"/>
 <link href="https://redbrickhouse.gg/" hreflang="x-default" rel="alternate"/>
 <script type="application/ld+json">
 {
@@ -88,7 +89,7 @@
 <!-- Navigation -->
 <nav class="nav" id="nav">
 <div class="nav-inner">
-<a aria-label="RED BRICK HOUSE - Home" class="nav-logo" href="#hero">
+<a aria-label="RED BRICK HOUSE - 首页" class="nav-logo" data-i18n-aria-label="homeLabel" href="#hero">
 <img alt="RED BRICK HOUSE" class="logo-img" src="/img/ci-logo.svg"/>
 </a>
 <div class="nav-links" id="navLinks">
@@ -102,8 +103,9 @@
 <a class="lang-btn" data-lang="ko" href="/" hreflang="ko">KR</a>
 <a class="lang-btn" data-lang="en" href="/en/" hreflang="en">EN</a>
 <a class="lang-btn active" data-lang="zh" href="/zh/" hreflang="zh-Hans">CN</a>
+<a class="lang-btn" data-lang="ja" href="/ja/" hreflang="ja" lang="ja">日本語</a>
 </div>
-<button aria-label="Menu" class="nav-toggle" id="navToggle">
+<button aria-controls="navLinks" aria-expanded="false" aria-label="菜单" class="nav-toggle" data-i18n-aria-label="menuLabel" id="navToggle">
 <span></span><span></span><span></span>
 </button>
 </div>
@@ -143,7 +145,7 @@
 <div class="story-cards">
 <div class="story-card straw">
 <div class="card-img-wrap">
-<img alt="Straw House" class="card-img" src="/img/pig-straw.svg"/>
+<img alt="稻草屋" class="card-img" data-i18n-alt="straw" src="/img/pig-straw.svg"/>
 </div>
 <div class="card-body">
 <h3 data-i18n="straw">稻草屋</h3>
@@ -152,7 +154,7 @@
 </div>
 <div class="story-card wood">
 <div class="card-img-wrap">
-<img alt="Wood House" class="card-img" src="/img/pig-wood.svg"/>
+<img alt="木屋" class="card-img" data-i18n-alt="wood" src="/img/pig-wood.svg"/>
 </div>
 <div class="card-body">
 <h3 data-i18n="wood">木屋</h3>
@@ -161,7 +163,7 @@
 </div>
 <div class="story-card brick">
 <div class="card-img-wrap">
-<img alt="Brick House" class="card-img" src="/img/pig-brick.svg"/>
+<img alt="砖房" class="card-img" data-i18n-alt="brick" src="/img/pig-brick.svg"/>
 </div>
 <div class="card-body">
 <h3 data-i18n="brick">砖房</h3>
@@ -365,7 +367,7 @@
 <h2 class="section-title" data-i18n="newsTitle">媒体报道中的 RED BRICK HOUSE</h2>
 <p class="section-sub" data-i18n="newsSub">了解 RED BRICK HOUSE 的最新动态。</p>
 <div class="news-carousel">
-<button aria-label="Previous news" class="news-nav news-prev" type="button">
+<button aria-label="上一条新闻" class="news-nav news-prev" data-i18n-aria-label="prevNews" type="button">
 <svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="18"><polyline points="15 18 9 12 15 6"></polyline></svg>
 </button>
 <div class="news-grid">
@@ -417,7 +419,7 @@
 </a>
 </div>
 </div>
-<button aria-label="Next news" class="news-nav news-next" type="button">
+<button aria-label="下一条新闻" class="news-nav news-next" data-i18n-aria-label="nextNews" type="button">
 <svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="18"><polyline points="9 18 15 12 9 6"></polyline></svg>
 </button>
 </div>
@@ -443,23 +445,8 @@
 <footer class="footer">
 <div class="container">
 <div class="footer-inner">
-<div class="partners">
-<div class="partner partner-pub">
-<span class="p-tile p-tile-plain"><img alt="RED BRICK HOUSE" class="logo-img logo-img-footer" src="/img/ci-logo.svg"/></span>
-</div>
-<span aria-hidden="true" class="p-sep"></span>
-<div class="partner">
-<span class="p-tile"><img alt="LoadComplete" height="114" loading="lazy" src="/img/dev-loadcomplete.png" width="260"/></span>
-</div>
-<div class="partner">
-<span class="p-tile"><img alt="THECOVE" height="421" loading="lazy" src="/img/dev-thecove.png" width="517"/></span>
-</div>
-<div class="partner">
-<span class="p-tile"><img alt="Ashbone Games" height="243" loading="lazy" src="/img/dev-ashbone.png" width="800"/></span>
-</div>
-<div class="partner">
-<span class="p-tile"><img alt="Kotge Astroworks" height="160" loading="lazy" src="/img/dev-kotge.png" width="293"/></span>
-</div>
+<div class="footer-brand">
+<img alt="RED BRICK HOUSE" class="logo-img logo-img-footer" src="/img/ci-logo.svg"/>
 </div>
 <div class="footer-links">
 <a data-i18n="navAbout" href="#about">COMPANY</a>
@@ -475,7 +462,7 @@
 <!-- Contact Modal -->
 <div class="modal-overlay" hidden="" id="contactModal">
 <div aria-labelledby="contactModalTitle" aria-modal="true" class="modal" role="dialog">
-<button aria-label="Close" class="modal-close" id="contactClose" type="button">×</button>
+<button aria-label="关闭" class="modal-close" data-i18n-aria-label="closeLabel" id="contactClose" type="button">×</button>
 <h3 data-i18n="modalTitle" id="contactModalTitle">联系我们</h3>
 <form id="inquiryForm" novalidate="">
 <div class="modal-row">
@@ -506,16 +493,20 @@
 </div>
 </div>
 <div class="modal-group">
+<label data-i18n="modalDownload" for="inqDownload">提案或游戏版本下载链接</label>
+<input aria-describedby="inquiryStatus" id="inqDownload" inputmode="url" name="제안서 혹은 빌드 다운로드 링크 (Proposal or build download link)" placeholder="http://" type="url"/>
+</div>
+<div class="modal-group">
 <label data-i18n="modalMsg" for="inqMsg">提案内容</label>
 <textarea id="inqMsg" name="제안사항 (Proposal)" required="" rows="5"></textarea>
 </div>
 <input aria-hidden="true" autocomplete="off" class="hp-field" name="_honey" tabindex="-1" type="text"/>
 <button class="btn btn-primary" data-i18n="modalSend" id="inquirySend" type="submit">发送</button>
-<p class="modal-status" hidden="" id="inquiryStatus"></p>
+<p aria-live="polite" class="modal-status" hidden="" id="inquiryStatus" role="status"></p>
 </form>
 </div>
 </div>
-<script src="/i18n.js?v=20261008"></script>
-<script src="/script.js?v=20260902-6"></script>
+<script src="/i18n.js?v=20261216"></script>
+<script src="/script.js?v=20261216"></script>
 </body>
 </html>
