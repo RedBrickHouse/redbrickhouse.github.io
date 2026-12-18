@@ -104,20 +104,19 @@ def build_lang(html, tr, lang):
             if val is not None:
                 el[attr] = val
 
-    if lang == "ja":
-        from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
-        for a in soup.select("#portfolio a[href]"):
-            original = a["href"]
-            url = urlsplit(original)
-            params = dict(parse_qsl(url.query))
-            if url.hostname == "store.steampowered.com":
-                params["l"] = "japanese"
-            elif url.hostname in ("voiddiver.net", "badassgard.com", "theashenoz.net", "pilot6174.com"):
-                params["lang"] = "ja"
-            else:
-                continue
-            a["data-original-href"] = original
-            a["href"] = urlunsplit((url.scheme, url.netloc, url.path, urlencode(params), url.fragment))
+    from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
+    for a in soup.select("#portfolio a[href]"):
+        original = a["href"]
+        url = urlsplit(original)
+        params = dict(parse_qsl(url.query))
+        if url.hostname == "store.steampowered.com":
+            params["l"] = {"ko":"koreana", "en":"english", "zh":"schinese", "ja":"japanese"}[lang]
+        elif url.hostname in ("voiddiver.net", "badassgard.com", "theashenoz.net", "pilot6174.com") or (url.hostname == "redbrickhouse.gg" and url.path in ("/interscape/", "/lemegeton/")):
+            params["lang"] = "en" if url.hostname == "pilot6174.com" and lang == "zh" else lang
+        else:
+            continue
+        a["data-original-href"] = original
+        a["href"] = urlunsplit((url.scheme, url.netloc, url.path, urlencode(params), url.fragment))
 
     # Title + meta.
     title = d.get("docTitle", "")

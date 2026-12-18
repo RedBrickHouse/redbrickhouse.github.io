@@ -166,7 +166,7 @@ inquiryForm.addEventListener('submit', (e) => {
   let target = null, label = '';
   if (nav.indexOf('en') === 0) { target = '/en/'; label = 'View this page in English'; }
   else if (nav.indexOf('zh') === 0) { target = '/zh/'; label = '查看中文页面'; }
-  else if (nav.indexOf('ja') === 0) { target = '/ja/'; label = '日本語で表示'; }
+
   if (!target) return;
   try { if (sessionStorage.getItem('bh-lang-suggest') === 'off') return; } catch (e) {}
   const bar = document.createElement('div');

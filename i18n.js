@@ -138,11 +138,11 @@ const translations = {
     svcSub: "私たちのパブリッシングは、三匹の子ぶたの物語と同じ。<br>段階を重ねるほど、土台は強くなります。",
     phase1Tag: "サービス 01", phase1Title: "事業化支援", phase1Desc: "インディーゲーム開発チームの視点に立ち、ビジョンの策定と、節目ごとの具体的な行動計画づくりを支援します。開発者から事業を担う存在へ。その転機をともに歩みます。",
     phase2Tag: "サービス 02", phase2Title: "財務相談・資金調達支援", phase2Desc: "健全な資金計画をともに立て、投資会社（VC）とのマッチングや、実際の資金確保につながる現実的な調達方法を提案します。",
-    phase3Tag: "サービス 03", phase3Title: "コミュニティづくり・マーケティング", phase3Desc: "Discordの開設やSteamウィッシュリストの獲得から、オンライン・オフラインのマーケティング、ブランディングまで幅広く支援し、作品を支えるファン層をともに育てます。",
+    phase3Tag: "サービス 03", phase3Title: "コミュニティ・販促支援", phase3Desc: "Discordの開設やSteamウィッシュリストの獲得から、オンライン・オフラインのマーケティング、ブランディングまで幅広く支援し、作品を支えるファン層をともに育てます。",
     phase4Tag: "サービス 04", phase4Title: "グローバル展開のノウハウ", phase4Desc: "Steam、PlayStation、Nintendo Switchなど、世界の多様なプラットフォームでの発売に向けた手順や、地域ごとの運営ノウハウを体系的に提供します。",
     portLabel: "RED&nbsp;BRICK&nbsp;HOUSEのゲーム", portTitle: "選りすぐりのインディーゲーム", portSub: "規模や華やかさに頼らず、確かな面白さを届けるラインナップです。",
     portVdName: "VOID DIVER : Escape from the Abyss", portSite: "公式サイト",
-    navNews: "ニュース", newsLabel: "ニュース", newsTitle: "メディアで紹介されたRED&nbsp;BRICK&nbsp;HOUSE", newsSub: "RED&nbsp;BRICK&nbsp;HOUSEの新しい情報をお届けします。",
+    navNews: "ニュース", newsLabel: "ニュース", newsTitle: "メディア掲載", newsSub: "RED&nbsp;BRICK&nbsp;HOUSEの新しい情報をお届けします。",
     newsA2Press: "ETODAY", newsA2Title: "RED&nbsp;BRICK&nbsp;HOUSE、Kakao Venturesなどから資金調達",
     newsA3Press: "ETNEWS", newsA3Title: "NEOWIZのインディーゲーム事業を成功に導いたメンバーが新たな挑戦へ。RED&nbsp;BRICK&nbsp;HOUSEが資金調達",
     newsA4Press: "INVEN", newsA4Title: "［インタビュー］韓国初のインディーゲーム専門パブリッシャー、RED&nbsp;BRICK&nbsp;HOUSE",
@@ -228,6 +228,10 @@ const interfaceCopy = {
 };
 Object.keys(interfaceCopy).forEach(lang => Object.assign(translations[lang], interfaceCopy[lang]));
 
+
+const latestNews = {"ko": {"newsA8Press": "인벤", "newsA8Title": "레드브릭하우스, 지스타 2026서 국내 신진 개발사 인디게임 8종 시연"}, "en": {"newsA8Press": "INVEN", "newsA8Title": "RED BRICK HOUSE showcases eight indie games from emerging Korean developers at G-STAR 2026"}, "ja": {"newsA8Press": "INVEN", "newsA8Title": "RED BRICK HOUSE、G-STAR 2026で韓国の新進開発者によるインディーゲーム8作品を試遊出展"}, "zh": {"newsA8Press": "INVEN", "newsA8Title": "RED BRICK HOUSE在G-STAR 2026展示韩国新锐开发商的八款独立游戏"}};
+Object.keys(latestNews).forEach(lang => Object.assign(translations[lang], latestNews[lang]));
+
 function setLang(lang) {
   const t = translations[lang];
   if (!t) return;
@@ -266,9 +270,11 @@ function setLang(lang) {
   document.querySelectorAll('#portfolio a[href]').forEach(a => {
     if (!a.dataset.originalHref) a.dataset.originalHref = a.getAttribute('href');
     const url = new URL(a.dataset.originalHref, location.href);
-    if (lang === 'ja' && url.hostname === 'store.steampowered.com') url.searchParams.set('l', 'japanese');
-    else if (lang === 'ja' && ['voiddiver.net', 'badassgard.com', 'theashenoz.net', 'pilot6174.com'].includes(url.hostname)) url.searchParams.set('lang', 'ja');
-    a.setAttribute('href', lang === 'ja' ? url.href : a.dataset.originalHref);
+    if (url.hostname === 'store.steampowered.com') url.searchParams.set('l', {ko:'koreana',en:'english',zh:'schinese',ja:'japanese'}[lang]);
+    else if (['voiddiver.net', 'badassgard.com', 'theashenoz.net', 'pilot6174.com'].includes(url.hostname) || (url.hostname === 'redbrickhouse.gg' && /^\/(interscape|lemegeton)\//.test(url.pathname))) {
+      url.searchParams.set('lang', url.hostname === 'pilot6174.com' && lang === 'zh' ? 'en' : lang);
+    }
+    a.setAttribute('href', url.href);
   });
 }
 
@@ -279,5 +285,30 @@ function pageLang() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  setLang(pageLang());
+  const page = pageLang();
+  const query = new URLSearchParams(location.search).get('lang');
+  let saved;
+  try { saved = localStorage.getItem('rbh-lang'); } catch (_) {}
+  const root = location.pathname === '/' || location.pathname === '/index.html';
+  const chosen = root ? (Object.hasOwn(translations, query) ? query : Object.hasOwn(translations, saved) ? saved : /^ja(?:-|$)/i.test(navigator.language || '') ? 'ja' : page) : page;
+  if (root && chosen !== 'ko') {
+    const url = new URL(location.href);
+    url.pathname = '/' + chosen + '/';
+    url.searchParams.delete('lang');
+    location.replace(url.href);
+    return;
+  }
+  try { localStorage.setItem('rbh-lang', chosen); } catch (_) {}
+  document.querySelectorAll('.lang-btn').forEach(link => {
+    const url = new URL(link.href, location.href);
+    url.search = location.search;
+    url.hash = location.hash;
+    url.searchParams.delete('lang');
+    if (link.dataset.lang === 'ko') url.searchParams.set('lang', 'ko');
+    link.href = url.href;
+    link.addEventListener('click', () => {
+      try { localStorage.setItem('rbh-lang', link.dataset.lang); } catch (_) {}
+    });
+  });
+  setLang(chosen);
 });
