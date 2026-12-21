@@ -112,7 +112,7 @@ def build_lang(html, tr, lang):
         if url.hostname == "store.steampowered.com":
             params["l"] = {"ko":"koreana", "en":"english", "zh":"schinese", "ja":"japanese"}[lang]
         elif url.hostname in ("voiddiver.net", "badassgard.com", "theashenoz.net", "pilot6174.com") or (url.hostname == "redbrickhouse.gg" and url.path in ("/interscape/", "/lemegeton/")):
-            params["lang"] = "en" if url.hostname == "pilot6174.com" and lang == "zh" else lang
+            params["lang"] = lang
         else:
             continue
         a["data-original-href"] = original

@@ -272,7 +272,7 @@ function setLang(lang) {
     const url = new URL(a.dataset.originalHref, location.href);
     if (url.hostname === 'store.steampowered.com') url.searchParams.set('l', {ko:'koreana',en:'english',zh:'schinese',ja:'japanese'}[lang]);
     else if (['voiddiver.net', 'badassgard.com', 'theashenoz.net', 'pilot6174.com'].includes(url.hostname) || (url.hostname === 'redbrickhouse.gg' && /^\/(interscape|lemegeton)\//.test(url.pathname))) {
-      url.searchParams.set('lang', url.hostname === 'pilot6174.com' && lang === 'zh' ? 'en' : lang);
+      url.searchParams.set('lang', lang);
     }
     a.setAttribute('href', url.href);
   });
