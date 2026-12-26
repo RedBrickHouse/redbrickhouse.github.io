@@ -111,7 +111,7 @@ def build_lang(html, tr, lang):
         params = dict(parse_qsl(url.query))
         if url.hostname == "store.steampowered.com":
             params["l"] = {"ko":"koreana", "en":"english", "zh":"schinese", "ja":"japanese"}[lang]
-        elif url.hostname in ("voiddiver.net", "badassgard.com", "theashenoz.net", "pilot6174.com") or (url.hostname == "redbrickhouse.gg" and url.path in ("/interscape/", "/lemegeton/")):
+        elif url.hostname in ("voiddiver.net", "badassgard.com", "theashenoz.net", "pilot6174.com") or (url.hostname == "redbrickhouse.gg" and url.path in ("/interscape/", "/lemegeton/", "/last-check-in/")):
             params["lang"] = lang
         else:
             continue

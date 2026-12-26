@@ -23,6 +23,7 @@ const translations = {
     phase3Tag: "SERVICE 03", phase3Title: "Community Building &amp; Marketing", phase3Desc: "From opening a Discord to growing Steam wishlists, we support marketing and branding online and offline to build a solid core fanbase together.",
     phase4Tag: "SERVICE 04", phase4Title: "Global Publishing Know-how", phase4Desc: "We provide structured guidance on proven launch processes and regional operations across Steam, PlayStation, Nintendo Switch, and other global platforms.",
     portLabel: "RED&nbsp;BRICK&nbsp;HOUSE GAMES", portTitle: "A Curated Indie Selection", portSub: "Not big or flashy, but an indie lineup that delivers solid, unwavering fun.",
+    portLciName: "LAST CHECK-IN", portLciAlt: "LAST CHECK-IN · Extraction action and hotel management",
     portVdName: "VOID DIVER : Escape from the Abyss",
     portSite: "Official Site",
     navNews: "NEWS",
@@ -83,6 +84,7 @@ const translations = {
     phase3Tag: "SERVICE 03", phase3Title: "유저 커뮤니티 빌딩 &amp; 마케팅", phase3Desc: "디스코드 개설부터 Steam 위시리스트 확보는 물론, 온오프라인 마케팅과 브랜딩까지 전방위로 지원하여 확실한 코어 유저층을 함께 만들어갑니다.",
     phase4Tag: "SERVICE 04", phase4Title: "글로벌 서비스 노하우", phase4Desc: "Steam, PlayStation, Nintendo Switch 등 다각화된 글로벌 플랫폼의 성공적인 런칭 프로세스와 국가별 운영 노하우를 체계적으로 가이드합니다.",
     portLabel: "레드브릭하우스의 게임", portTitle: "엄선된 인디 셀렉션", portSub: "크고 화려하진 않아도, 흔들림 없이 탄탄한 재미를 선사할 인디 라인업입니다.",
+    portLciName: "라스트 체크인", portLciAlt: "라스트 체크인 · 익스트랙션 액션과 호텔 경영",
     portVdName: "VOID DIVER : Escape from the Abyss",
     portSite: "공식 사이트",
     navNews: "NEWS",
@@ -141,6 +143,7 @@ const translations = {
     phase3Tag: "サービス 03", phase3Title: "コミュニティ・販促支援", phase3Desc: "Discordの開設やSteamウィッシュリストの獲得から、オンライン・オフラインのマーケティング、ブランディングまで幅広く支援し、作品を支えるファン層をともに育てます。",
     phase4Tag: "サービス 04", phase4Title: "グローバル展開のノウハウ", phase4Desc: "Steam、PlayStation、Nintendo Switchなど、世界の多様なプラットフォームでの発売に向けた手順や、地域ごとの運営ノウハウを体系的に提供します。",
     portLabel: "RED&nbsp;BRICK&nbsp;HOUSEのゲーム", portTitle: "選りすぐりのインディーゲーム", portSub: "規模や華やかさに頼らず、確かな面白さを届けるラインナップです。",
+    portLciName: "ラスト・チェックイン", portLciAlt: "ラスト・チェックイン · エクストラクションアクションとホテル経営",
     portVdName: "VOID DIVER : Escape from the Abyss", portSite: "公式サイト",
     navNews: "ニュース", newsLabel: "ニュース", newsTitle: "メディア掲載", newsSub: "RED&nbsp;BRICK&nbsp;HOUSEの新しい情報をお届けします。",
     newsA2Press: "ETODAY", newsA2Title: "RED&nbsp;BRICK&nbsp;HOUSE、Kakao Venturesなどから資金調達",
@@ -182,6 +185,7 @@ const translations = {
     phase3Tag: "SERVICE 03", phase3Title: "用户社区建设与营销", phase3Desc: "从开设 Discord 到积累 Steam 愿望单，全方位支持线上线下营销与品牌建设，共同打造坚实的核心用户群。",
     phase4Tag: "SERVICE 04", phase4Title: "全球发行经验", phase4Desc: "针对 Steam、PlayStation、Nintendo Switch 等多元全球平台，系统指导成功的上线流程与各地区运营经验。",
     portLabel: "RED&nbsp;BRICK&nbsp;HOUSE 的游戏", portTitle: "精选独立游戏", portSub: "虽不宏大华丽，却能带来扎实稳定乐趣的独立游戏阵容。",
+    portLciName: "极限入住", portLciAlt: "极限入住 · 撤离类动作与酒店经营",
     portVdName: "VOID DIVER : Escape from the Abyss",
     portSite: "官方网站",
     navNews: "NEWS",
@@ -271,7 +275,7 @@ function setLang(lang) {
     if (!a.dataset.originalHref) a.dataset.originalHref = a.getAttribute('href');
     const url = new URL(a.dataset.originalHref, location.href);
     if (url.hostname === 'store.steampowered.com') url.searchParams.set('l', {ko:'koreana',en:'english',zh:'schinese',ja:'japanese'}[lang]);
-    else if (['voiddiver.net', 'badassgard.com', 'theashenoz.net', 'pilot6174.com'].includes(url.hostname) || (url.hostname === 'redbrickhouse.gg' && /^\/(interscape|lemegeton)\//.test(url.pathname))) {
+    else if (['voiddiver.net', 'badassgard.com', 'theashenoz.net', 'pilot6174.com'].includes(url.hostname) || (url.hostname === 'redbrickhouse.gg' && /^\/(interscape|lemegeton|last-check-in)\//.test(url.pathname))) {
       url.searchParams.set('lang', lang);
     }
     a.setAttribute('href', url.href);

@@ -29,7 +29,7 @@
 <meta content="https://redbrickhouse.gg/img/og-image.png?v=20260906" name="twitter:image"/>
 <link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect"/>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
-<link href="/style.css?v=20261218-refresh" rel="stylesheet"/>
+<link href="/style.css?v=20261226-checkin" rel="stylesheet"/>
 <script>
 (function () {
   var m = '/img/hero-bic2026.mp4?v=20260902-5', w = '/img/hero-bic2026.webm?v=20260902-5';
@@ -216,7 +216,23 @@
 <h2 class="section-title" data-i18n="portTitle">精选独立游戏</h2>
 <p class="section-sub" data-i18n="portSub">虽不宏大华丽，却能带来扎实稳定乐趣的独立游戏阵容。</p>
 <div class="portfolio-grid">
-<div class="portfolio-item featured">
+<div class="portfolio-item featured last-check-in">
+<div class="portfolio-thumb">
+<a data-original-href="https://redbrickhouse.gg/last-check-in/?lang=ko" href="https://redbrickhouse.gg/last-check-in/?lang=zh" rel="noopener" target="_blank">
+<img alt="极限入住 · 撤离类动作与酒店经营" class="port-img" data-i18n-alt="portLciAlt" height="860" loading="lazy" src="/img/last-check-in.webp" width="1840"/>
+</a>
+</div>
+<div class="pcard-body">
+<div class="pcard-head">
+<h3 data-i18n="portLciName" id="lci-name">极限入住</h3>
+<div class="portfolio-links">
+<a aria-labelledby="lci-name lci-site" data-i18n="portSite" data-original-href="https://redbrickhouse.gg/last-check-in/?lang=ko" href="https://redbrickhouse.gg/last-check-in/?lang=zh" id="lci-site" rel="noopener" target="_blank">官方网站</a>
+</div>
+</div>
+<p class="pcard-tags" lang="en">#Extraction #Action #HotelManagement</p>
+</div>
+</div>
+<div class="portfolio-item pcard">
 <div class="portfolio-thumb">
 <a data-original-href="https://store.steampowered.com/app/3438920/" href="https://store.steampowered.com/app/3438920/?l=schinese" rel="noopener" target="_blank">
 <img alt="VOID DIVER" class="port-img" src="/img/void-diver-capsule.jpg"/>
@@ -336,28 +352,30 @@
       if (!grid) return;
       var items = Array.prototype.slice.call(grid.querySelectorAll('.portfolio-item'));
       if (items.length < 2) return;
-      var PERIOD = 10000; /* rotate every 10 seconds, synchronized to the clock for every visitor */
-      var current = -1;
-      function slot() { return Math.floor(Date.now() / PERIOD) % items.length; }
-      function feature(i) {
-        var pick = items[i];
-        items.forEach(function (el) { el.classList.remove('featured'); el.classList.add('pcard'); });
-        pick.classList.remove('pcard');
-        pick.classList.add('featured');
-        grid.insertBefore(pick, grid.firstChild);
-        current = i;
+      // Start the first ten seconds when visitors reach GAMES.
+      var current = 0;
+      function rotate() {
+        if (grid.contains(document.activeElement)) return;
+        grid.classList.add('is-rotating');
+        setTimeout(function () {
+          grid.classList.remove('is-rotating');
+          if (grid.contains(document.activeElement)) return;
+          var previous = items[current];
+          previous.classList.replace('featured', 'pcard');
+          // Restore the outgoing card to its original place in the lineup.
+          grid.insertBefore(previous, items[current + 1] || null);
+          current = (current + 1) % items.length;
+          var next = items[current];
+          next.classList.replace('pcard', 'featured');
+          grid.insertBefore(next, grid.firstChild);
+        }, 260);
       }
-      feature(slot());
-      function tick() {
-        var next = slot();
-        if (next !== current) {
-          grid.classList.add('is-rotating');
-          setTimeout(function () { feature(next); grid.classList.remove('is-rotating'); }, 260);
-        }
-        var wait = PERIOD - (Date.now() % PERIOD) + 20;
-        setTimeout(tick, wait);
-      }
-      setTimeout(tick, PERIOD - (Date.now() % PERIOD) + 20);
+      var start = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        start.disconnect();
+        setInterval(rotate, 10000);
+      });
+      start.observe(items[0]);
     })();
     </script>
 </div>
@@ -517,7 +535,7 @@
 </form>
 </div>
 </div>
-<script src="/i18n.js?v=20261221-languages"></script>
+<script src="/i18n.js?v=20261226-checkin"></script>
 <script src="/script.js?v=20261218-refresh"></script>
 </body>
 </html>
