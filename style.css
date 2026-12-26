@@ -213,7 +213,7 @@ html:lang(ko) { word-break: keep-all; }
   .portfolio-grid > .pcard:last-child:nth-child(3n + 2) { grid-column: 2; }
 }
 .last-check-in .portfolio-thumb a { position: absolute; inset: 0; }
-.last-check-in .portfolio-thumb a:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+.last-check-in .portfolio-thumb a:focus-visible img { outline: 3px solid #fff; outline-offset: -6px; }
 .last-check-in .pcard-tags { color: #746d67; }
 @media (pointer: coarse) {
   .last-check-in .portfolio-links a { display: inline-flex; align-items: center; min-height: 44px; }
