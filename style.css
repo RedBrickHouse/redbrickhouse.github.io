@@ -615,3 +615,86 @@ html:lang(ja) .hero-tag { letter-spacing: 0.08em; }
   .lang-switch { margin-right: 4px; }
   .lang-btn { padding: 5px; min-width: 26px; }
 }
+
+/* Stack all games in the same grid tracks so long titles never move the lineup. */
+.game-spotlight:not([hidden]) {
+  --gutter: clamp(20px, 2.6vw, 32px);
+  display: grid; grid-template-columns: 60% minmax(0, 1fr); grid-template-rows: auto 1fr;
+  margin-bottom: 24px; overflow: hidden; position: relative;
+  border-radius: 14px; background: #fff; box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+}
+.spot-slide { display: contents; }
+.spot-slide[inert] { visibility: hidden; }
+.spot-art {
+  grid-area: 1 / 1 / 3 / 2; align-self: center; display: block;
+  width: 100%; height: auto; aspect-ratio: 920 / 430;
+}
+.spot-art img { width: 100%; height: auto; }
+.spot-bar {
+  grid-area: 1 / 2; display: flex; align-items: center; gap: 14px;
+  padding: calc(var(--gutter) * 0.8) var(--gutter) 0;
+}
+#spot-label { color: #b43728; font-size: 14px; font-weight: 700; letter-spacing: 0.05em; }
+.spot-count {
+  color: #746d67; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums;
+  border-left: 1px solid #e0d5d3; padding-left: 14px; line-height: 1.1; white-space: nowrap;
+}
+.spot-controls { display: flex; gap: 6px; margin-left: auto; }
+.spot-controls button {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid #e0d5d3; background: #fff; color: #a83528; cursor: pointer;
+}
+.spot-controls svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; fill: none; }
+.spot-pause { stroke-width: 3.5; }
+.spot-play { fill: currentColor; stroke: none; }
+.spot-toggle:not(.paused) .spot-play, .spot-toggle.paused .spot-pause { display: none; }
+.spot-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.spot-info {
+  grid-area: 2 / 2; display: flex; flex-direction: column; justify-content: center;
+  padding: 16px var(--gutter) var(--gutter);
+}
+.spot-info h3 {
+  font: 700 clamp(23px, 2.35vw, 30px)/1.26 'GmarketSans', sans-serif;
+  text-wrap: balance; overflow-wrap: anywhere;
+}
+.spot-info .pcard-tags { color: #746d67; font-size: 14px; line-height: 1.45; margin-top: 10px; text-wrap: balance; }
+.spot-info .portfolio-links { margin-top: 22px; }
+.spot-info .portfolio-links a {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; font-size: 14px; padding: 8px 20px;
+  transition-property: background-color, border-color, color;
+}
+.spot-info .portfolio-links a[data-i18n="portSite"] { color: #fff; background: #c0392b; border-color: #c0392b; }
+.spot-info .portfolio-links a[data-i18n="portSite"]:hover { background: #9e2e22; }
+.spot-controls button:hover { color: #fff; background: #c0392b; border-color: #c0392b; }
+.game-spotlight :focus-visible { outline: 3px solid #a83528; outline-offset: 3px; }
+.spot-art:focus-visible { outline-color: #fff; outline-offset: -6px; box-shadow: inset 0 0 0 6px #1a1a1a; }
+@media (prefers-reduced-motion: no-preference) {
+  .spot-slide:not([inert]) > * { animation: spot-in 0.24s ease-out; }
+  @keyframes spot-in { from { opacity: 0.6; } to { opacity: 1; } }
+}
+@media (pointer: coarse) {
+  .spot-controls button { width: 44px; height: 44px; }
+}
+@media (min-width: 900px) and (max-width: 1079px) {
+  .game-spotlight:not([hidden]) { --gutter: 18px; grid-template-columns: 59% minmax(0, 1fr); }
+  .spot-info { padding-top: 10px; }
+  .spot-info .portfolio-links { margin-top: 14px; }
+}
+@media (max-width: 899px) {
+  .game-spotlight:not([hidden]) { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; margin-bottom: 20px; }
+  .spot-art { grid-area: 1 / 1; }
+  .spot-bar { grid-area: 2 / 1; padding-top: 12px; }
+  .spot-info { grid-area: 3 / 1; padding-top: 12px; }
+  .spot-info .portfolio-links { margin-top: 16px; }
+  .spot-info .pcard-tags { margin-top: 7px; }
+}
+@media (max-width: 480px) {
+  .game-spotlight:not([hidden]) { --gutter: 16px; }
+  .spot-bar { gap: 8px; }
+  #spot-label { font-size: 12px; letter-spacing: 0; }
+  .spot-count { padding-left: 8px; font-size: 12px; }
+  .spot-controls { gap: 3px; }
+  .spot-info h3 { font-size: 21px; }
+  .spot-info .portfolio-links a { padding-inline: 16px; }
+}

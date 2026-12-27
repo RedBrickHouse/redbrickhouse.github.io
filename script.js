@@ -307,3 +307,121 @@ if (heroVideo && heroClip && !heroClip.still) {
   if (heroClip.blob) heroClip.blob.then(startHero, () => startHero(heroClip.url));
   else startHero(heroClip.url);
 }
+
+// Build the spotlight after the language-specific card links have been applied.
+document.addEventListener('DOMContentLoaded', () => {
+  const section = document.querySelector('#portfolio');
+  const spot = section.querySelector('.game-spotlight');
+  const cards = [...section.querySelectorAll('.portfolio-grid .portfolio-item')];
+  if (!spot || cards.length < 2) return;
+
+  const slides = cards.map(card => {
+    const slide = document.createElement('div');
+    slide.className = 'spot-slide';
+    const art = card.querySelector('.portfolio-thumb').firstElementChild.cloneNode(true);
+    const image = art.matches('img') ? art : art.querySelector('img');
+    image.classList.remove('port-img');
+    art.classList.add('spot-art');
+
+    const info = document.createElement('div');
+    info.className = 'spot-info';
+    const title = document.createElement('h3');
+    title.textContent = card.querySelector('h3').textContent;
+    const tags = card.querySelector('.pcard-tags').cloneNode(true);
+    tags.lang = 'en';
+    info.append(title, tags);
+    const links = card.querySelector('.portfolio-links')?.cloneNode(true);
+    if (links) {
+      links.querySelectorAll('a').forEach(link => {
+        link.removeAttribute('id');
+        link.removeAttribute('aria-labelledby');
+        link.setAttribute('aria-label', title.textContent + ' · ' + link.textContent);
+      });
+      info.append(links);
+    }
+    slide.append(art, info);
+    spot.append(slide);
+    return slide;
+  });
+
+  const controls = spot.querySelector('.spot-controls');
+  const toggle = controls.querySelector('.spot-toggle');
+  const count = spot.querySelector('.spot-count');
+  const status = spot.querySelector('.spot-status');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let paused = motion.matches;
+  let reached = false;
+  let pointing = false;
+  let timer;
+
+  // One timer owns both the spotlight and the fixed grid's outline.
+  function schedule() {
+    clearTimeout(timer);
+    if (!reached || paused || pointing || document.hidden ||
+        section.querySelector('a:focus')) return;
+    timer = setTimeout(() => show(current + 1), 10000);
+  }
+
+  function show(index, announce = false) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.inert = i !== current;
+      cards[i].classList.toggle('featured', i === current);
+    });
+    count.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+    if (announce) status.textContent = count.textContent + ' · ' + slides[current].querySelector('h3').textContent;
+    schedule();
+  }
+
+  function setPaused(value) {
+    paused = value;
+    toggle.classList.toggle('paused', paused);
+    toggle.title = tr(paused ? 'spotPlay' : 'spotPause');
+    toggle.setAttribute('aria-label', toggle.title);
+    schedule();
+  }
+
+  const previous = controls.querySelector('.spot-prev');
+  const next = controls.querySelector('.spot-next');
+  previous.title = tr('spotPrev');
+  next.title = tr('spotNext');
+  previous.addEventListener('click', () => show(current - 1, true));
+  next.addEventListener('click', () => show(current + 1, true));
+  toggle.addEventListener('click', () => setPaused(!paused));
+  controls.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    show(current + (event.key === 'ArrowLeft' ? -1 : 1), true);
+  });
+  section.addEventListener('focusin', schedule);
+  section.addEventListener('focusout', () => queueMicrotask(schedule));
+  // Scrolling a link under a stationary pointer must not stop the first rotation.
+  function hold(value) {
+    if (pointing === value) return;
+    pointing = value;
+    schedule();
+  }
+  spot.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse' && (event.movementX || event.movementY)) {
+      hold(Boolean(event.target.closest('a')));
+    }
+  });
+  spot.addEventListener('pointerleave', () => hold(false));
+  spot.addEventListener('pointerdown', event => hold(Boolean(event.target.closest('a'))));
+  spot.addEventListener('pointerup', () => hold(false));
+  spot.addEventListener('pointercancel', () => hold(false));
+  document.addEventListener('visibilitychange', schedule);
+  motion.addEventListener('change', () => { if (motion.matches) setPaused(true); });
+
+  show(0);
+  setPaused(paused);
+  spot.hidden = false;
+  const start = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    start.disconnect();
+    reached = true;
+    schedule();
+  });
+  start.observe(spot);
+});
