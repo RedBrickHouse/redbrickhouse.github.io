@@ -308,120 +308,130 @@ if (heroVideo && heroClip && !heroClip.still) {
   else startHero(heroClip.url);
 }
 
-// Build the spotlight after the language-specific card links have been applied.
+// Reuse the localized cards without moving any of the original links.
 document.addEventListener('DOMContentLoaded', () => {
   const section = document.querySelector('#portfolio');
-  const spot = section.querySelector('.game-spotlight');
+  const frame = section.querySelector('.game-rotation');
   const cards = [...section.querySelectorAll('.portfolio-grid .portfolio-item')];
-  if (!spot || cards.length < 2) return;
+  if (!frame || cards.length < 2) return;
 
+  const toggle = frame.querySelector('.rotation-toggle');
   const slides = cards.map(card => {
-    const slide = document.createElement('div');
-    slide.className = 'spot-slide';
-    const art = card.querySelector('.portfolio-thumb').firstElementChild.cloneNode(true);
-    const image = art.matches('img') ? art : art.querySelector('img');
-    image.classList.remove('port-img');
-    art.classList.add('spot-art');
-
-    const info = document.createElement('div');
-    info.className = 'spot-info';
-    const title = document.createElement('h3');
-    title.textContent = card.querySelector('h3').textContent;
-    const tags = card.querySelector('.pcard-tags').cloneNode(true);
-    tags.lang = 'en';
-    info.append(title, tags);
-    const links = card.querySelector('.portfolio-links')?.cloneNode(true);
-    if (links) {
-      links.querySelectorAll('a').forEach(link => {
-        link.removeAttribute('id');
-        link.removeAttribute('aria-labelledby');
-        link.setAttribute('aria-label', title.textContent + ' · ' + link.textContent);
-      });
-      info.append(links);
-    }
-    slide.append(art, info);
-    spot.append(slide);
+    const slide = card.cloneNode(true);
+    slide.className = 'rotation-card';
+    if (card.classList.contains('last-check-in')) slide.classList.add('last-check-in');
+    slide.inert = true;
+    slide.querySelector('img').loading = 'eager';
+    slide.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+    slide.querySelectorAll('.portfolio-links a').forEach(link => {
+      link.removeAttribute('aria-labelledby');
+      link.setAttribute('aria-label', slide.querySelector('h3').textContent + ' · ' + link.textContent);
+    });
+    frame.append(slide);
     return slide;
   });
 
-  const controls = spot.querySelector('.spot-controls');
-  const toggle = controls.querySelector('.spot-toggle');
-  const count = spot.querySelector('.spot-count');
-  const status = spot.querySelector('.spot-status');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let current = 0;
   let paused = motion.matches;
   let reached = false;
-  let pointing = false;
-  let timer;
+  let pressing = false;
+  let current = -1;
+  let order = [];
+  let timer, due;
+  let revision = 0;
 
-  // One timer owns both the spotlight and the fixed grid's outline.
-  function schedule() {
-    clearTimeout(timer);
-    if (!reached || paused || pointing || document.hidden ||
-        section.querySelector('a:focus')) return;
-    timer = setTimeout(() => show(current + 1), 10000);
+  function shuffle() {
+    const list = slides.map((_, i) => i);
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    if (list[0] === current) {
+      const j = 1 + Math.floor(Math.random() * (list.length - 1));
+      [list[0], list[j]] = [list[j], list[0]];
+    }
+    return list;
   }
 
-  function show(index, announce = false) {
-    current = (index + slides.length) % slides.length;
-    slides.forEach((slide, i) => {
-      slide.inert = i !== current;
-      cards[i].classList.toggle('featured', i === current);
-    });
-    count.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
-    if (announce) status.textContent = count.textContent + ' · ' + slides[current].querySelector('h3').textContent;
+  function schedule(delay = 10000) {
+    if (current < 0) return;
+    clearTimeout(timer);
+    revision++;
+    if (!reached || paused || pressing || document.hidden || section.querySelector('a:focus')) return;
+    due = performance.now() + delay;
+    timer = setTimeout(advance, delay);
+  }
+
+  // Leave the current image, caption and target intact until the next image is ready.
+  async function advance() {
+    const request = revision;
+    for (let attempt = 0; attempt < slides.length; attempt++) {
+      if (!order.length) order = shuffle();
+      const index = order[0];
+      const image = slides[index].querySelector('img');
+      try {
+        await image.decode();
+      } catch {
+        if (request !== revision) return;
+        order.shift();
+        continue;
+      }
+      if (request !== revision) return;
+      order.shift();
+      if (current === index) continue;
+      if (current >= 0) {
+        slides[current].inert = true;
+        cards[current].classList.remove('featured');
+      }
+      current = index;
+      slides[current].inert = false;
+      cards[current].classList.add('featured');
+      break;
+    }
+    if (current < 0) frame.hidden = true;
     schedule();
   }
 
   function setPaused(value) {
     paused = value;
-    toggle.classList.toggle('paused', paused);
-    toggle.title = tr(paused ? 'spotPlay' : 'spotPause');
+    toggle.classList.toggle('paused', value);
+    toggle.title = tr(value ? 'rotationPlay' : 'rotationPause');
     toggle.setAttribute('aria-label', toggle.title);
     schedule();
   }
-
-  const previous = controls.querySelector('.spot-prev');
-  const next = controls.querySelector('.spot-next');
-  previous.title = tr('spotPrev');
-  next.title = tr('spotNext');
-  previous.addEventListener('click', () => show(current - 1, true));
-  next.addEventListener('click', () => show(current + 1, true));
   toggle.addEventListener('click', () => setPaused(!paused));
-  controls.addEventListener('keydown', event => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-    event.preventDefault();
-    show(current + (event.key === 'ArrowLeft' ? -1 : 1), true);
-  });
-  section.addEventListener('focusin', schedule);
-  section.addEventListener('focusout', () => queueMicrotask(schedule));
-  // Scrolling a link under a stationary pointer must not stop the first rotation.
-  function hold(value) {
-    if (pointing === value) return;
-    pointing = value;
-    schedule();
-  }
-  spot.addEventListener('pointermove', event => {
-    if (event.pointerType === 'mouse' && (event.movementX || event.movementY)) {
-      hold(Boolean(event.target.closest('a')));
-    }
-  });
-  spot.addEventListener('pointerleave', () => hold(false));
-  spot.addEventListener('pointerdown', event => hold(Boolean(event.target.closest('a'))));
-  spot.addEventListener('pointerup', () => hold(false));
-  spot.addEventListener('pointercancel', () => hold(false));
-  document.addEventListener('visibilitychange', schedule);
+  section.addEventListener('focusin', () => schedule());
+  section.addEventListener('focusout', () => queueMicrotask(() => schedule()));
+  document.addEventListener('visibilitychange', () => schedule());
   motion.addEventListener('change', () => { if (motion.matches) setPaused(true); });
 
-  show(0);
+  // Protect a pending click without pausing when the page scrolls under a still mouse.
+  frame.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse' && (event.movementX || event.movementY) &&
+        event.target.closest('a') && due - performance.now() < 1200) schedule(1200);
+  });
+  frame.addEventListener('pointerdown', event => {
+    if (!event.target.closest('a')) return;
+    pressing = true;
+    schedule();
+  });
+  function release() {
+    if (!pressing) return;
+    pressing = false;
+    schedule();
+  }
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+  window.addEventListener('blur', release);
+
+  frame.hidden = false;
   setPaused(paused);
-  spot.hidden = false;
+  advance();
   const start = new IntersectionObserver(entries => {
     if (!entries.some(entry => entry.isIntersecting)) return;
     start.disconnect();
     reached = true;
     schedule();
   });
-  start.observe(spot);
+  start.observe(frame);
 });

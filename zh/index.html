@@ -29,7 +29,7 @@
 <meta content="https://redbrickhouse.gg/img/og-image.png?v=20260906" name="twitter:image"/>
 <link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect"/>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
-<link href="/style.css?v=20261227-spot" rel="stylesheet"/>
+<link href="/style.css?v=20261227-rotate" rel="stylesheet"/>
 <script>
 (function () {
   var m = '/img/hero-bic2026.mp4?v=20260902-5', w = '/img/hero-bic2026.webm?v=20260902-5';
@@ -226,26 +226,16 @@
 <div class="section-label" data-i18n="portLabel">RED BRICK HOUSE 的游戏</div>
 <h2 class="section-title" data-i18n="portTitle">发行作品</h2>
 <p class="section-sub" data-i18n="portSub">这里汇集了 RED BRICK HOUSE 发行的独立游戏及其官方网站和商店页面。</p>
-<div aria-labelledby="spot-label" class="game-spotlight" hidden="" role="group">
-<div class="spot-bar">
-<span data-i18n="spotLabel" id="spot-label">精选游戏</span>
-<span class="spot-count"></span>
-<div class="spot-controls">
-<button aria-label="上一款游戏" class="spot-prev" data-i18n-aria-label="spotPrev" type="button">
-<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg>
+<div class="game-rotation" hidden="">
+<button aria-label="暂停轮播" class="rotation-toggle" data-i18n-aria-label="rotationPause" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path class="pause-icon" d="M8 5v14M16 5v14"></path>
+<path class="play-icon" d="M7 4l12 8-12 8z"></path>
+</svg>
 </button>
-<button aria-label="暂停轮播" class="spot-toggle" data-i18n-aria-label="spotPause" type="button">
-<svg aria-hidden="true" viewbox="0 0 24 24"><path class="spot-pause" d="M8 5v14M16 5v14"></path><path class="spot-play" d="M7 4l12 8-12 8z"></path></svg>
-</button>
-<button aria-label="下一款游戏" class="spot-next" data-i18n-aria-label="spotNext" type="button">
-<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg>
-</button>
-</div>
-</div>
-<span aria-atomic="true" class="spot-status" role="status"></span>
 </div>
 <div class="portfolio-grid">
-<div class="portfolio-item pcard featured last-check-in">
+<div class="portfolio-item pcard last-check-in">
 <div class="portfolio-thumb">
 <a data-original-href="https://lastcheckin.world/" href="https://lastcheckin.world/?lang=zh" rel="noopener" target="_blank">
 <img alt="极限入住 · 撤离类动作与酒店经营" class="port-img" data-i18n-alt="portLciAlt" height="860" loading="lazy" src="/img/last-check-in.webp" width="1840"/>
@@ -532,7 +522,7 @@
 </form>
 </div>
 </div>
-<script src="/i18n.js?v=20261227-spot"></script>
-<script src="/script.js?v=20261227-spot"></script>
+<script src="/i18n.js?v=20261227-rotate"></script>
+<script src="/script.js?v=20261227-rotate"></script>
 </body>
 </html>
