@@ -1,11 +1,11 @@
 const translations = {
   en: {
     docTitle: "RED BRICK HOUSE - Indie Game Publishing",
-    metaDesc: "RED BRICK HOUSE is a global indie game publisher. From business strategy and funding to community, marketing, and worldwide launch, we walk the whole journey with indie developers.",
+    metaDesc: "RED BRICK HOUSE publishes indie games worldwide. We plan launches with developers, introduce them to investors and support marketing and post-launch operations.",
     navAbout: "COMPANY", navServices: "BUSINESS", navPortfolio: "GAMES", navContact: "CONTACT",
     heroTag: "GLOBAL INDIE GAME PUBLISHER",
     heroTitle: 'RED&nbsp;BRICK&nbsp;HOUSE',
-    heroSub: "RED&nbsp;BRICK&nbsp;HOUSE is more than a publisher.<br>We are a trusted partner for indie developers.",
+    heroSub: "We help studios plan global launches and connect with investors.<br>We also support marketing and <span>post-launch operations.</span>",
     heroBtn1: "Contact Us", heroBtn2: "Our Story", heroScroll: "Scroll",
     aboutLabel: "OUR STORY",
     aboutTitle: "Three houses.<br>One lesson.",
@@ -16,13 +16,13 @@ const translations = {
     wood: "The Wood House", woodDesc: "The second pig's house.<br>Sturdier than straw, but not enough to stop the wolf.",
     brick: "The Brick House", brickDesc: "The third pig's house.<br>It took time and care, and it was the one that lasted to the end.<br>This is the house we build.",
     svcLabel: "HOW WE WORK TOGETHER",
-    svcTitle: "Brick by Brick,<br>We Build Your Success",
-    svcSub: "Our publishing process follows the three little pigs' journey.<br>Each phase is stronger than the last.",
-    phase1Tag: "SERVICE 01", phase1Title: "Commercialization Support", phase1Desc: "We help indie teams shape a vision at their own pace, with milestone-driven action plan consulting, and stand with them at the turning point from developer to entrepreneur.",
-    phase2Tag: "SERVICE 02", phase2Title: "Financial Consulting &amp; Funding", phase2Desc: "We build a healthy funding plan together, matching you with the right investors (VC) and supporting practical financing solutions to secure real capital.",
-    phase3Tag: "SERVICE 03", phase3Title: "Community Building &amp; Marketing", phase3Desc: "From opening a Discord to growing Steam wishlists, we support marketing and branding online and offline to build a solid core fanbase together.",
-    phase4Tag: "SERVICE 04", phase4Title: "Global Publishing Know-how", phase4Desc: "We provide structured guidance on proven launch processes and regional operations across Steam, PlayStation, Nintendo Switch, and other global platforms.",
-    portLabel: "RED&nbsp;BRICK&nbsp;HOUSE GAMES", portTitle: "A Curated Indie Selection", portSub: "Not big or flashy, but an indie lineup that delivers solid, unwavering fun.",
+    svcTitle: "Indie Game Publishing",
+    svcSub: "We agree on the scope of our publishing work with each studio, based on the stage of development and the markets it plans to reach.",
+    phase1Tag: "SERVICE 01", phase1Title: "Business Planning", phase1Desc: "We help developers set commercial goals for each game and define the tasks and timelines for each stage of development.",
+    phase2Tag: "SERVICE 02", phase2Title: "Funding &amp; Investor Introductions", phase2Desc: "We help studios plan development and launch budgets, assess funding options and meet investors whose interests match the project.",
+    phase3Tag: "SERVICE 03", phase3Title: "Community &amp; Marketing", phase3Desc: "We help studios build Discord communities, grow Steam wishlists and promote their games through branding, digital campaigns and events.",
+    phase4Tag: "SERVICE 04", phase4Title: "Global Launch &amp; Operations", phase4Desc: "We guide studios through the launch process on Steam, PlayStation and Nintendo Switch and advise on post-launch operations in each market.",
+    portLabel: "RED&nbsp;BRICK&nbsp;HOUSE GAMES", portTitle: "Our Games", portSub: "Find official websites and store pages for the indie games we publish.",
     portLciName: "LAST CHECK-IN", portLciAlt: "LAST CHECK-IN · Extraction action and hotel management",
     portVdName: "VOID DIVER : Escape from the Abyss",
     portSite: "Official Site",
@@ -62,11 +62,11 @@ const translations = {
   },
   ko: {
     docTitle: "레드브릭하우스 RED BRICK HOUSE - 인디게임 퍼블리셔",
-    metaDesc: "레드브릭하우스(RED BRICK HOUSE)는 글로벌 인디게임 퍼블리셔입니다. 사업화 전략과 투자 유치, 팬 커뮤니티와 마케팅, 글로벌 출시까지 인디 개발사의 모든 여정을 함께합니다.",
+    metaDesc: "레드브릭하우스는 인디게임 전문 퍼블리셔입니다. 개발사와 함께 국내외 출시 전략을 세우고 투자사 연계와 마케팅, 출시 후 운영을 지원합니다.",
     navAbout: "COMPANY", navServices: "BUSINESS", navPortfolio: "GAMES", navContact: "CONTACT",
     heroTag: "글로벌 인디게임 퍼블리셔",
     heroTitle: 'RED&nbsp;BRICK&nbsp;HOUSE',
-    heroSub: "레드브릭하우스는 단순 퍼블리셔가 아닙니다.<br>인디 개발자들의 든든한 동반자입니다.",
+    heroSub: "개발사와 함께 국내외 출시 전략을 세우고<br>투자사 연계와 마케팅, 출시 후 운영을 지원합니다.",
     heroBtn1: "문의하기", heroBtn2: "우리의 이야기", heroScroll: "스크롤",
     aboutLabel: "우리의 이야기",
     aboutTitle: "세 채의 집,<br>하나의 교훈.",
@@ -77,13 +77,13 @@ const translations = {
     wood: "나무로 만든 집", woodDesc: "둘째 돼지의 집.<br>짚보다는 튼튼했지만, 늑대를 막기엔 부족했습니다.",
     brick: "벽돌로 만든 집", brickDesc: "셋째 돼지의 집.<br>시간과 정성을 들인 만큼 끝까지 오래 남았습니다.<br>우리가 짓는 집입니다.",
     svcLabel: "레드브릭하우스와의 협업 방안",
-    svcTitle: "벽돌 하나하나,<br>성공을 쌓아갑니다",
-    svcSub: "우리의 퍼블리싱 과정은 아기돼지 삼형제의 여정을 따릅니다.<br>단계를 거칠수록 더 단단해집니다.",
-    phase1Tag: "SERVICE 01", phase1Title: "사업화 지원", phase1Desc: "인디게임 개발팀 눈높이에 맞춘 비전 수립과 정교한 마일스톤 액션 플랜 컨설팅을 지원하며, 개발자에서 사업가로 성장하는 전환점을 함께합니다.",
-    phase2Tag: "SERVICE 02", phase2Title: "재무 컨설팅 &amp; 펀딩 연계", phase2Desc: "건강한 자금 계획을 함께 수립하고, 실질 자금 확보를 위한 투자사(VC) 매칭 및 현실적인 파이낸싱 솔루션을 서포트합니다.",
-    phase3Tag: "SERVICE 03", phase3Title: "유저 커뮤니티 빌딩 &amp; 마케팅", phase3Desc: "디스코드 개설부터 Steam 위시리스트 확보는 물론, 온오프라인 마케팅과 브랜딩까지 전방위로 지원하여 확실한 코어 유저층을 함께 만들어갑니다.",
-    phase4Tag: "SERVICE 04", phase4Title: "글로벌 서비스 노하우", phase4Desc: "Steam, PlayStation, Nintendo Switch 등 다각화된 글로벌 플랫폼의 성공적인 런칭 프로세스와 국가별 운영 노하우를 체계적으로 가이드합니다.",
-    portLabel: "레드브릭하우스의 게임", portTitle: "엄선된 인디 셀렉션", portSub: "크고 화려하진 않아도, 흔들림 없이 탄탄한 재미를 선사할 인디 라인업입니다.",
+    svcTitle: "인디게임 퍼블리싱",
+    svcSub: "게임의 개발 단계와 목표 시장에 맞춰 개발사와 함께 퍼블리싱 범위를 정합니다.",
+    phase1Tag: "SERVICE 01", phase1Title: "사업화 지원", phase1Desc: "개발팀과 함께 게임의 사업 목표를 정하고, 개발 단계별 일정과 실행 과제를 구체화합니다.",
+    phase2Tag: "SERVICE 02", phase2Title: "자금 계획과 투자사 연계", phase2Desc: "개발과 출시에 필요한 비용을 함께 검토하고, 자금 조달 계획에 맞춰 투자사를 연결합니다.",
+    phase3Tag: "SERVICE 03", phase3Title: "커뮤니티 구축과 마케팅", phase3Desc: "Discord 커뮤니티 개설과 Steam 위시리스트 확보를 돕고, 게임 특성에 맞는 브랜딩과 온·오프라인 마케팅을 지원합니다.",
+    phase4Tag: "SERVICE 04", phase4Title: "글로벌 출시와 운영", phase4Desc: "Steam, PlayStation, Nintendo Switch 등 플랫폼별 출시 절차를 안내하고, 각 시장에 맞는 출시 후 운영 방안을 제안합니다.",
+    portLabel: "레드브릭하우스의 게임", portTitle: "게임 라인업", portSub: "레드브릭하우스가 퍼블리싱하는 작품과 각 게임의 공식 채널을 소개합니다.",
     portLciName: "라스트 체크인", portLciAlt: "라스트 체크인 · 익스트랙션 액션과 호텔 경영",
     portVdName: "VOID DIVER : Escape from the Abyss",
     portSite: "공식 사이트",
@@ -123,11 +123,11 @@ const translations = {
   },
   ja: {
     docTitle: "RED BRICK HOUSE - インディーゲームパブリッシャー",
-    metaDesc: "RED BRICK HOUSEは、世界に向けてインディーゲームを届けるパブリッシャーです。事業化や資金調達から、コミュニティづくり、マーケティング、グローバル展開まで、開発者とともに歩みます。",
+    metaDesc: "RED BRICK HOUSEはインディーゲーム専門のパブリッシャーです。開発チームとともに各市場に合った発売戦略を練り、投資会社の紹介から販促、発売後の運営まで支援します。",
     navAbout: "会社紹介", navServices: "事業内容", navPortfolio: "ゲーム", navContact: "お問い合わせ",
     heroTag: "世界へ届けるインディーゲームパブリッシャー",
     heroTitle: "RED&nbsp;BRICK&nbsp;HOUSE",
-    heroSub: "RED&nbsp;BRICK&nbsp;HOUSEは、単なるパブリッシャーではありません。<br>インディーゲーム開発者を支える、頼れるパートナーです。",
+    heroSub: "<span>開発チームとともに</span><span>各市場に合った発売戦略を練り、</span><br>投資会社の紹介から販促、<span>発売後の運営まで支援します。</span>",
     heroBtn1: "お問い合わせ", heroBtn2: "私たちの物語", heroScroll: "スクロール",
     aboutLabel: "私たちの物語", aboutTitle: "三つの家から学ぶ、<br>一つの教訓。",
     aboutP1: "誰もが知っている、三匹の子ぶたの物語。<br>一匹目は、手早く簡単にわらの家を建てました。<br>二匹目は木を選びましたが、まだ十分な強さはありませんでした。<br>三匹目は、時間をかけてレンガを一つひとつ丁寧に積みました。<br>オオカミがやって来たとき、残ったのは一軒だけでした。",
@@ -136,13 +136,13 @@ const translations = {
     straw: "わらの家", strawDesc: "一匹目の子ぶたの家。<br>一番早く建ち、一番先に崩れました。",
     wood: "木の家", woodDesc: "二匹目の子ぶたの家。<br>わらより丈夫でも、オオカミにはかないませんでした。",
     brick: "レンガの家", brickDesc: "三匹目の子ぶたの家。<br>時間と手間をかけたからこそ、最後まで残りました。<br>私たちが築くのは、この家です。",
-    svcLabel: "ともに歩むためのサポート", svcTitle: "レンガを一つずつ。<br>成功への土台を築く。",
-    svcSub: "私たちのパブリッシングは、三匹の子ぶたの物語と同じ。<br>段階を重ねるほど、土台は強くなります。",
-    phase1Tag: "サービス 01", phase1Title: "事業化支援", phase1Desc: "インディーゲーム開発チームの視点に立ち、ビジョンの策定と、節目ごとの具体的な行動計画づくりを支援します。開発者から事業を担う存在へ。その転機をともに歩みます。",
-    phase2Tag: "サービス 02", phase2Title: "財務相談・資金調達支援", phase2Desc: "健全な資金計画をともに立て、投資会社（VC）とのマッチングや、実際の資金確保につながる現実的な調達方法を提案します。",
-    phase3Tag: "サービス 03", phase3Title: "コミュニティ・販促支援", phase3Desc: "Discordの開設やSteamウィッシュリストの獲得から、オンライン・オフラインのマーケティング、ブランディングまで幅広く支援し、作品を支えるファン層をともに育てます。",
-    phase4Tag: "サービス 04", phase4Title: "グローバル展開のノウハウ", phase4Desc: "Steam、PlayStation、Nintendo Switchなど、世界の多様なプラットフォームでの発売に向けた手順や、地域ごとの運営ノウハウを体系的に提供します。",
-    portLabel: "RED&nbsp;BRICK&nbsp;HOUSEのゲーム", portTitle: "選りすぐりのインディーゲーム", portSub: "規模や華やかさに頼らず、確かな面白さを届けるラインナップです。",
+    svcLabel: "ともに歩むためのサポート", svcTitle: "パブリッシング事業",
+    svcSub: "ゲームの開発段階や対象市場に応じて、開発チームと協議し、サポート内容を決めます。",
+    phase1Tag: "サービス 01", phase1Title: "事業計画の策定", phase1Desc: "開発チームとともにゲームの事業目標を定め、開発段階ごとのスケジュールと具体的な取り組みを整理します。",
+    phase2Tag: "サービス 02", phase2Title: "資金計画と投資家の紹介", phase2Desc: "開発から発売までにかかる費用を一緒に見積もり、資金調達の計画に合わせて投資家をご紹介します。",
+    phase3Tag: "サービス 03", phase3Title: "コミュニティと販促", phase3Desc: "Discordでのコミュニティ開設やSteamのウィッシュリスト登録促進に加え、ブランディングやオンライン・オフラインでの販促活動を支援します。",
+    phase4Tag: "サービス 04", phase4Title: "海外展開と運営", phase4Desc: "Steam、PlayStation、Nintendo Switchなど、プラットフォームごとの発売手続きをご案内し、各市場に合わせた発売後の運営方法をご提案します。",
+    portLabel: "RED&nbsp;BRICK&nbsp;HOUSEのゲーム", portTitle: "ゲームラインナップ", portSub: "RED BRICK HOUSEが手がける作品と、各タイトルの公式サイトやストアページをご紹介します。",
     portLciName: "ラスト・チェックイン", portLciAlt: "ラスト・チェックイン · エクストラクションアクションとホテル経営",
     portVdName: "VOID DIVER : Escape from the Abyss", portSite: "公式サイト",
     navNews: "ニュース", newsLabel: "ニュース", newsTitle: "メディア掲載", newsSub: "RED&nbsp;BRICK&nbsp;HOUSEの新しい情報をお届けします。",
@@ -163,11 +163,11 @@ const translations = {
   },
   zh: {
     docTitle: "RED BRICK HOUSE - 全球独立游戏发行商",
-    metaDesc: "RED BRICK HOUSE 是一家全球独立游戏发行商。从商业化战略、融资对接到社区与营销、全球发行，我们陪伴独立开发者走完每一段旅程。",
+    metaDesc: "RED BRICK HOUSE 专注于独立游戏发行。我们与开发团队共同制定全球发行策略，协助对接投资机构，并为游戏推广和上线后的运营提供支持。",
     navAbout: "COMPANY", navServices: "BUSINESS", navPortfolio: "GAMES", navContact: "CONTACT",
     heroTag: "全球独立游戏发行商",
     heroTitle: 'RED&nbsp;BRICK&nbsp;HOUSE',
-    heroSub: "RED&nbsp;BRICK&nbsp;HOUSE 不只是发行商。<br>我们是独立开发者值得信赖的伙伴。",
+    heroSub: "我们与开发团队共同制定全球发行策略，<br>协助对接投资机构，<span>支持游戏推广和上线后的运营。</span>",
     heroBtn1: "联系我们", heroBtn2: "我们的故事", heroScroll: "滚动",
     aboutLabel: "我们的故事",
     aboutTitle: "三栋房子，<br>一个教训。",
@@ -178,13 +178,13 @@ const translations = {
     wood: "木屋", woodDesc: "第二只小猪的房子。<br>比稻草结实，但挡不住大灰狼。",
     brick: "砖房", brickDesc: "第三只小猪的房子。<br>花了时间和心思，也是长久屹立到最后的那一栋。<br>这就是我们建造的房子。",
     svcLabel: "与 RED&nbsp;BRICK&nbsp;HOUSE 的合作方式",
-    svcTitle: "一砖一瓦，<br>筑造您的成功",
-    svcSub: "我们的发行流程如同三只小猪的旅程。<br>每个阶段都更加坚固。",
-    phase1Tag: "SERVICE 01", phase1Title: "商业化支持", phase1Desc: "以贴合独立开发团队的视角制定愿景，提供精细的里程碑行动计划咨询，陪伴开发者迈向创业者的转折点。",
-    phase2Tag: "SERVICE 02", phase2Title: "财务咨询与融资对接", phase2Desc: "共同制定健康的资金计划，对接合适的投资机构（VC），提供切实可行的融资方案支持。",
-    phase3Tag: "SERVICE 03", phase3Title: "用户社区建设与营销", phase3Desc: "从开设 Discord 到积累 Steam 愿望单，全方位支持线上线下营销与品牌建设，共同打造坚实的核心用户群。",
-    phase4Tag: "SERVICE 04", phase4Title: "全球发行经验", phase4Desc: "针对 Steam、PlayStation、Nintendo Switch 等多元全球平台，系统指导成功的上线流程与各地区运营经验。",
-    portLabel: "RED&nbsp;BRICK&nbsp;HOUSE 的游戏", portTitle: "精选独立游戏", portSub: "虽不宏大华丽，却能带来扎实稳定乐趣的独立游戏阵容。",
+    svcTitle: "独立游戏发行服务",
+    svcSub: "我们根据游戏的开发进度和目标市场，与开发团队共同确定发行合作的范围。",
+    phase1Tag: "SERVICE 01", phase1Title: "商业规划", phase1Desc: "我们与开发团队共同确定游戏的商业目标，按开发阶段制定时间表和执行计划。",
+    phase2Tag: "SERVICE 02", phase2Title: "融资规划与投资对接", phase2Desc: "我们协助开发团队评估开发和发行成本，制定融资计划，并对接适合项目的投资机构。",
+    phase3Tag: "SERVICE 03", phase3Title: "社区建设与市场推广", phase3Desc: "我们协助搭建 Discord 社区，吸引玩家将游戏加入 Steam 愿望单，并支持品牌建设和线上线下推广。",
+    phase4Tag: "SERVICE 04", phase4Title: "全球发行与运营", phase4Desc: "我们为开发团队介绍 Steam、PlayStation 和 Nintendo Switch 等平台的上线流程，并为各市场的后续运营提供建议。",
+    portLabel: "RED&nbsp;BRICK&nbsp;HOUSE 的游戏", portTitle: "发行作品", portSub: "这里汇集了 RED BRICK HOUSE 发行的独立游戏及其官方网站和商店页面。",
     portLciName: "极限入住", portLciAlt: "极限入住 · 撤离类动作与酒店经营",
     portVdName: "VOID DIVER : Escape from the Abyss",
     portSite: "官方网站",
@@ -270,14 +270,15 @@ function setLang(lang) {
     const value = t[el.getAttribute('data-i18n-' + attr)];
     if (value !== undefined) el.setAttribute(attr, value);
   }));
-  // Keep the destination language when opening a game from the Japanese site.
+  // Official game links are already localized in each static page.
   document.querySelectorAll('#portfolio a[href]').forEach(a => {
     if (!a.dataset.originalHref) a.dataset.originalHref = a.getAttribute('href');
     const url = new URL(a.dataset.originalHref, location.href);
     if (url.hostname === 'store.steampowered.com') url.searchParams.set('l', {ko:'koreana',en:'english',zh:'schinese',ja:'japanese'}[lang]);
-    else if (['voiddiver.net', 'badassgard.com', 'theashenoz.net', 'pilot6174.com'].includes(url.hostname) || (url.hostname === 'redbrickhouse.gg' && /^\/(interscape|lemegeton|last-check-in)\//.test(url.pathname))) {
+    else if (url.hostname === 'redbrickhouse.gg' && /^\/(interscape|lemegeton)\//.test(url.pathname)) {
       url.searchParams.set('lang', lang);
     }
+    else return;
     a.setAttribute('href', url.href);
   });
 }
@@ -291,10 +292,8 @@ function pageLang() {
 document.addEventListener('DOMContentLoaded', () => {
   const page = pageLang();
   const query = new URLSearchParams(location.search).get('lang');
-  let saved;
-  try { saved = localStorage.getItem('rbh-lang'); } catch (_) {}
   const root = location.pathname === '/' || location.pathname === '/index.html';
-  const chosen = root ? (Object.hasOwn(translations, query) ? query : Object.hasOwn(translations, saved) ? saved : /^ja(?:-|$)/i.test(navigator.language || '') ? 'ja' : page) : page;
+  const chosen = root && Object.hasOwn(translations, query) ? query : page;
   if (root && chosen !== 'ko') {
     const url = new URL(location.href);
     url.pathname = '/' + chosen + '/';
@@ -308,7 +307,6 @@ document.addEventListener('DOMContentLoaded', () => {
     url.search = location.search;
     url.hash = location.hash;
     url.searchParams.delete('lang');
-    if (link.dataset.lang === 'ko') url.searchParams.set('lang', 'ko');
     link.href = url.href;
     link.addEventListener('click', () => {
       try { localStorage.setItem('rbh-lang', link.dataset.lang); } catch (_) {}

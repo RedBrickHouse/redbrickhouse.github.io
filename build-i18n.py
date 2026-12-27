@@ -105,13 +105,20 @@ def build_lang(html, tr, lang):
                 el[attr] = val
 
     from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
+    game_defaults = {"voiddiver.net": "en", "badassgard.com": "en",
+                     "theashenoz.net": "ko", "pilot6174.com": "en"}
     for a in soup.select("#portfolio a[href]"):
         original = a["href"]
         url = urlsplit(original)
         params = dict(parse_qsl(url.query))
         if url.hostname == "store.steampowered.com":
             params["l"] = {"ko":"koreana", "en":"english", "zh":"schinese", "ja":"japanese"}[lang]
-        elif url.hostname in ("voiddiver.net", "badassgard.com", "theashenoz.net", "pilot6174.com") or (url.hostname == "redbrickhouse.gg" and url.path in ("/interscape/", "/lemegeton/", "/last-check-in/")):
+        elif url.hostname in game_defaults:
+            path = "/" if lang == game_defaults[url.hostname] else f"/{lang}/"
+            url = url._replace(path=path)
+        elif url.hostname == "lastcheckin.world" or (
+            url.hostname == "redbrickhouse.gg" and url.path in ("/interscape/", "/lemegeton/")
+        ):
             params["lang"] = lang
         else:
             continue
@@ -129,6 +136,14 @@ def build_lang(html, tr, lang):
     set_meta(soup, prop="og:locale", value=og_locale)
     set_meta(soup, name="twitter:title", value=title)
     set_meta(soup, name="twitter:description", value=desc)
+
+    for tag in soup.select('script[type="application/ld+json"]'):
+        record = json.loads(tag.string)
+        if record.get("@type") in ("Organization", "WebSite"):
+            record["description"] = desc
+            if record["@type"] == "WebSite":
+                record["inLanguage"] = html_lang
+            tag.string = "\n" + json.dumps(record, ensure_ascii=False, indent=2) + "\n"
 
     # Canonical + og:url -> language URL.
     page_url = BASE_URL + PATHS[lang]
