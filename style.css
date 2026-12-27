@@ -200,24 +200,28 @@ html:lang(ko) { word-break: keep-all; }
 }
 
 /* === PORTFOLIO === */
-.portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.portfolio-grid { transition: opacity 0.26s ease; }
-.portfolio-grid.is-rotating { opacity: 0; }
+.portfolio-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+@media (max-width: 1023px) {
+  .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .portfolio-item {
   background: #fff; border-radius: 14px; overflow: hidden;
   box-shadow: 0 2px 16px rgba(0,0,0,0.07);
   display: flex; flex-direction: column;
 }
-.portfolio-item.featured { grid-column: 1 / -1; }
-@media (min-width: 769px) {
-  /* Center a single remaining card below the three-column rows. */
-  .portfolio-grid > .pcard:last-child:nth-child(3n + 2) { grid-column: 2; }
+.portfolio-item.featured { position: relative; }
+.portfolio-item.featured::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  border: 2px solid #c0392b; border-radius: inherit;
 }
 .portfolio-thumb a { position: absolute; inset: 0; }
 .portfolio-thumb a:focus-visible img { outline: 3px solid #fff; outline-offset: -6px; }
 .last-check-in .pcard-tags { color: #746d67; }
 @media (pointer: coarse) {
-  .last-check-in .portfolio-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .portfolio-links a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 /* All game art is cut to the Steam header capsule ratio (920x430) */
 .portfolio-thumb {
@@ -233,25 +237,15 @@ html:lang(ko) { word-break: keep-all; }
 .pcard-head {
   display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
 }
-/* Share title and action rows when multiple game cards sit side by side. */
-@media (min-width: 769px) {
-  @supports (grid-template-rows: subgrid) {
-    .portfolio-item.pcard {
-      display: grid;
-      grid-row: span 4;
-      grid-template-rows: subgrid;
-      row-gap: 0;
-    }
-    .pcard .pcard-body {
-      display: grid;
-      grid-row: span 3;
-      grid-template-rows: subgrid;
-      row-gap: 0;
-    }
-    .pcard .pcard-head { display: contents; }
-    .pcard .portfolio-links { grid-row: 2; align-self: start; padding-top: 10px; }
-    .pcard .pcard-tags { grid-row: 3; }
-  }
+.pcard-head h3 { text-wrap: balance; }
+/* Keep actions aligned and allow longer labels to wrap without clipping. */
+@media (min-width: 600px) {
+  .portfolio-grid { grid-auto-rows: 1fr; }
+  .portfolio-item .pcard-body { flex: 1; display: flex; flex-direction: column; }
+  .pcard-head { flex: 1; }
+  .pcard-head h3 { line-height: 1.35; }
+  .pcard-head .portfolio-links { margin-top: auto; }
+  .pcard-body .pcard-tags { margin-top: 0; padding-top: 12px; min-height: calc(3.2em + 12px); text-wrap: balance; }
 }
 .pcard-body h3 {
   font-family: 'GmarketSans', 'Pretendard Variable', Pretendard, sans-serif;
@@ -427,8 +421,7 @@ html:lang(ko) { word-break: keep-all; }
   .service-card h3 { font-size: 20px; }
 
   /* Portfolio mobile */
-  .portfolio-grid { grid-template-columns: 1fr; gap: 16px; }
-  .portfolio-item.large { grid-column: span 1; }
+  .portfolio-grid { gap: 16px; }
   .portfolio-item .pcard-body { padding: 20px 22px 22px; }
   .portfolio-item.pcard .pcard-body h3 { font-size: 20px; }
 
@@ -471,6 +464,20 @@ html:lang(ko) { word-break: keep-all; }
   .hero-overlay {
     background: linear-gradient(180deg, rgba(21,16,14,0.30) 0%, rgba(21,16,14,0.22) 50%, rgba(21,16,14,0.40) 100%);
   }
+}
+
+@media (min-width: 600px) and (max-width: 1199px) {
+  .portfolio-item .pcard-body { padding: 16px; }
+}
+@media (max-width: 599px) {
+  .portfolio-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .portfolio-item.pcard .pcard-body h3 { font-size: clamp(16px, 1.55vw, 18px); letter-spacing: normal; }
+}
+@media (min-width: 600px) and (max-width: 660px), (max-width: 360px) {
+  .portfolio-item.pcard .pcard-body h3 { font-size: 18px; }
 }
 
 /* Small phones */
