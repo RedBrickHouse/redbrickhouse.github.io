@@ -622,6 +622,14 @@ html:lang(ja) .hero-tag { letter-spacing: 0.08em; }
   margin-bottom: 24px; overflow: hidden; border-radius: 14px;
   background: #fff; box-shadow: 0 2px 16px rgba(0,0,0,0.07);
 }
+/* Keep the art and actions together when entering GAMES on a laptop. */
+@media (min-width: 1024px) and (orientation: landscape) {
+  #portfolio { scroll-margin-top: clamp(-108px, 100vh - 960px, 0px); }
+  .game-rotation:not([hidden]) {
+    max-width: clamp(540px, 200vh - 880px, 800px);
+    margin-inline: auto;
+  }
+}
 .rotation-card { grid-area: 1 / 1; }
 .rotation-card[inert] { visibility: hidden; }
 .rotation-card .portfolio-links a { transition-property: color, border-color, background-color; }
