@@ -312,8 +312,11 @@ if (heroVideo && heroClip && !heroClip.still) {
 document.addEventListener('DOMContentLoaded', () => {
   const section = document.querySelector('#portfolio');
   const frame = section.querySelector('.game-rotation');
-  const cards = [...section.querySelectorAll('.portfolio-grid .portfolio-item')];
-  if (!frame || cards.length < 2) return;
+  const grid = section.querySelector('.portfolio-grid');
+  if (!frame || !grid) return;
+  const cards = [...grid.querySelectorAll('.portfolio-item')];
+  const automatic = [...cards.keys()].filter(index => !cards[index].hasAttribute('data-rotation-hover-only'));
+  if (automatic.length < 2) return;
 
   const toggle = frame.querySelector('.rotation-toggle');
   const slides = cards.map(card => {
@@ -332,16 +335,19 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mouseHover = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
   let paused = motion.matches;
   let reached = false;
   let pressing = false;
+  let hovered = -1;
   let current = -1;
+  let lastRegular = automatic[0];
   let order = [];
   let timer, due;
   let revision = 0;
 
   function shuffle() {
-    const list = slides.map((_, i) => i);
+    const list = [...automatic];
     for (let i = list.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [list[i], list[j]] = [list[j], list[i]];
@@ -354,18 +360,31 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function schedule(delay = 10000) {
-    if (current < 0) return;
     clearTimeout(timer);
     revision++;
-    if (!reached || paused || pressing || document.hidden || section.querySelector('a:focus')) return;
+    due = undefined;
+    if (current < 0 || !reached || paused || pressing || hovered >= 0 || document.hidden || section.querySelector('a:focus')) return;
     due = performance.now() + delay;
     timer = setTimeout(advance, delay);
+  }
+
+  function show(index) {
+    if (current === index) return;
+    if (current >= 0) {
+      slides[current].inert = true;
+      cards[current].classList.remove('featured');
+    }
+    current = index;
+    slides[current].inert = false;
+    cards[current].classList.add('featured');
+    frame.hidden = false;
+    if (automatic.includes(index)) lastRegular = index;
   }
 
   // Leave the current image, caption and target intact until the next image is ready.
   async function advance() {
     const request = revision;
-    for (let attempt = 0; attempt < slides.length; attempt++) {
+    for (let attempt = 0; attempt < automatic.length; attempt++) {
       if (!order.length) order = shuffle();
       const index = order[0];
       const image = slides[index].querySelector('img');
@@ -379,13 +398,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (request !== revision) return;
       order.shift();
       if (current === index) continue;
-      if (current >= 0) {
-        slides[current].inert = true;
-        cards[current].classList.remove('featured');
-      }
-      current = index;
-      slides[current].inert = false;
-      cards[current].classList.add('featured');
+      show(index);
       break;
     }
     if (current < 0) frame.hidden = true;
@@ -399,11 +412,35 @@ document.addEventListener('DOMContentLoaded', () => {
     toggle.setAttribute('aria-label', toggle.title);
     schedule();
   }
+
+  function preview() {
+    if (hovered < 0 || frame.querySelector('.rotation-card a:focus-visible')) return;
+    frame.classList.add('hover-preview');
+    show(hovered);
+  }
+
   toggle.addEventListener('click', () => setPaused(!paused));
   section.addEventListener('focusin', () => schedule());
-  section.addEventListener('focusout', () => queueMicrotask(() => schedule()));
+  section.addEventListener('focusout', () => queueMicrotask(() => {
+    preview();
+    schedule();
+  }));
   document.addEventListener('visibilitychange', () => schedule());
   motion.addEventListener('change', () => { if (motion.matches) setPaused(true); });
+
+  cards.forEach((card, index) => card.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse' || !mouseHover.matches) return;
+    hovered = index;
+    preview();
+    schedule();
+  }));
+  grid.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'mouse' || hovered < 0) return;
+    hovered = -1;
+    if (!automatic.includes(current)) show(lastRegular);
+    frame.classList.remove('hover-preview');
+    schedule();
+  });
 
   // Protect a pending click without pausing when the page scrolls under a still mouse.
   frame.addEventListener('pointermove', event => {

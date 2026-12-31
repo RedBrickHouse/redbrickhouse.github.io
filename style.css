@@ -207,7 +207,7 @@ html:lang(ko) { word-break: keep-all; }
 @media (max-width: 1023px) {
   .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.portfolio-item, .portfolio-image-only {
+.portfolio-item {
   background: #fff; border-radius: 14px; overflow: hidden;
   box-shadow: 0 2px 16px rgba(0,0,0,0.07);
   display: flex; flex-direction: column;
@@ -219,7 +219,6 @@ html:lang(ko) { word-break: keep-all; }
 }
 .portfolio-thumb a { position: absolute; inset: 0; }
 .portfolio-thumb a:focus-visible img { outline: 3px solid #fff; outline-offset: -6px; }
-.last-check-in .pcard-tags { color: #746d67; }
 @media (pointer: coarse) {
   .portfolio-links a { display: inline-flex; align-items: center; min-height: 44px; }
 }
@@ -233,8 +232,8 @@ html:lang(ko) { word-break: keep-all; }
 .port-img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
 }
-.portfolio-image-only { align-self: start; background: #0b0e1d; }
-.portfolio-image-only .port-img { object-fit: contain; }
+.last-check-in .portfolio-thumb { background: #0b0e1d; }
+.last-check-in .port-img { object-fit: contain; }
 .pcard-body { padding: 18px 20px 20px; }
 .pcard-head {
   display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
@@ -473,6 +472,10 @@ html:lang(ko) { word-break: keep-all; }
 }
 @media (max-width: 599px) {
   .portfolio-grid { grid-template-columns: minmax(0, 1fr); }
+  /* Keep the last two cards equally tall without stretching the other mobile rows. */
+  .portfolio-grid:has(> .last-check-in:nth-child(8):last-child) {
+    grid-template-rows: repeat(6, auto) repeat(2, 1fr);
+  }
 }
 
 @media (min-width: 1024px) and (max-width: 1199px) {
@@ -658,6 +661,6 @@ html:lang(ja) .hero-tag { letter-spacing: 0.08em; }
   .rotation-card .pcard-body { padding: 20px 22px 22px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .rotation-card:not([inert]) { animation: game-in 0.24s ease-out; }
+  .game-rotation:not(.hover-preview) .rotation-card:not([inert]) { animation: game-in 0.24s ease-out; }
   @keyframes game-in { from { opacity: 0.6; } to { opacity: 1; } }
 }
